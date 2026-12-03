@@ -1,0 +1,1 @@
+let n=NaN;globalThis.document?.addEventListener("compositionend",t=>n=t.timeStamp,!0);function o(t){const e="nativeEvent"in t?t.nativeEvent:t,i=e.timeStamp-n;return n=NaN,e.keyCode===229||!!e.isComposing||i>=0&&i<100}export{o as i};

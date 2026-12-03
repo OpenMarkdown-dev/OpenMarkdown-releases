@@ -5,7 +5,7 @@
 | Download | `.dmg`, Apple silicon and Intel, signed and notarized | `.AppImage`, x64 | `-setup.exe`, x64 |
 | Editor, tabs, Homes, find, outline | ✓ | ✓ | ✓ |
 | Themes, languages, updates | ✓ | ✓ | ✓ |
-| Spellcheck | ✓ | — | — |
+| Spellcheck | ✓ | — | ✓ |
 | Stay in menu bar (menu bar / tray) | ✓ | ✓ | ✓ |
 | Default app for `.md` from Settings | ✓ | — | set by the installer |
 | `openmd` command-line tool | ✓ | ✓ | — |

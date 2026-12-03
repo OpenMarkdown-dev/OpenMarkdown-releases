@@ -19,4 +19,4 @@ Find matches plain text: there is no regular-expression or whole-word option.
 
 ## Spellcheck
 
-macOS only, and off until you turn it on: **Settings → Appearance → Check spelling**. Misspelled words get a dotted red line; right-click one for suggestions. It uses the system's spellchecker, checks only your prose (not code or links), and works out each paragraph's language by itself.
+On macOS and Windows (not Linux), and off until you turn it on: **Settings → Appearance → Check spelling**. Misspelled words get a dotted red line; right-click one for suggestions. It uses the system's spellchecker and checks only your prose (not code or links). On macOS it works out each paragraph's language by itself. On Windows it checks in the first language in your Windows language list that has a spellchecker (English if none does), and skips paragraphs that are mostly Chinese, Japanese or Korean.

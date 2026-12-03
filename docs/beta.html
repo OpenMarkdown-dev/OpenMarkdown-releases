@@ -124,14 +124,14 @@
           <tbody>
             <tr><td>Runs</td><td>On your Mac</td><td>Online</td></tr>
             <tr><td>Use it</td><td>At your Mac</td><td>On your phone or another computer</td></tr>
-            <tr><td>Works in</td><td><ul style="margin: 0; padding-left: 1.1rem"><li>Claude for Mac</li><li>ChatGPT for Mac</li><li>Claude Code</li></ul></td><td><ul style="margin: 0; padding-left: 1.1rem"><li>Claude on the web</li><li>The Claude phone app</li></ul></td></tr>
+            <tr><td>Works in</td><td><ul style="margin: 0; padding-left: 1.1rem"><li>Claude for Mac</li><li>ChatGPT for Mac</li><li>Claude Code</li></ul></td><td><ul style="margin: 0; padding-left: 1.1rem"><li>Claude on the web</li><li>The Claude phone app</li><li>ChatGPT on the web</li></ul></td></tr>
             <tr><td>Reaches</td><td>Every note on this Mac, including the one open on your screen</td><td>Your synced folder</td></tr>
           </tbody>
         </table>
       </div>
       <h3 style="margin-top: 2rem">Add OpenMarkdown (on your Mac)</h3>
       <ol class="beta-steps">
-        <li>In OpenMarkdown, press <b>⌘⇧A</b> to open the agent sidebar, and choose <b>Chat apps</b>.</li>
+        <li>In OpenMarkdown, open <b>Settings</b> (⌘,) → <b>AI</b>.</li>
         <li>Choose <b>Connect</b> next to Claude or ChatGPT, and follow what it asks.</li>
       </ol>
       <p>Claude Code: start it from the agent sidebar and the OpenMarkdown plugin installs itself. In your own terminal, run <code>claude plugin marketplace add OpenMarkdown-dev/OpenMarkdown-releases</code> and then <code>claude plugin install openmarkdown@openmarkdown</code>.</p>
@@ -139,8 +139,15 @@
       <ol class="beta-steps">
         <li>On claude.ai, open <b>Settings → Connectors</b> and choose <b>Add custom connector</b>.</li>
         <li>Name it <b>OpenMarkdown Cloud</b> and paste <code>https://mcp.openmarkdown.dev/mcp</code>.</li>
-        <li>Sign in with your invite email. It then shows up in the Claude phone app too.</li>
+        <li>Sign in with <b>the same email you use in the app</b>. It then shows up in the Claude phone app too.</li>
       </ol>
+      <p><b>On ChatGPT</b></p>
+      <ol class="beta-steps">
+        <li>In ChatGPT (the Mac app or chatgpt.com), open <b>Plugins</b>, choose <b>Add</b>, then <b>Add custom MCP server</b>.</li>
+        <li>Name it <b>OpenMarkdown Cloud</b> and paste <code>https://mcp.openmarkdown.dev/mcp</code>.</li>
+        <li>Sign in with <b>the same email you use in the app</b>.</li>
+      </ol>
+      <p>On ChatGPT Plus, reading and writing both work.</p>
     </section>
 
     <section class="guide-sec" id="about">
@@ -163,7 +170,13 @@
 
     <section class="guide-sec" id="feedback">
       <h2>Telling us what broke</h2>
-      <p>Use <b>Send feedback</b> in the app (command palette or Settings), or email <a href="mailto:support@openmarkdown.dev">support@openmarkdown.dev</a>.</p>
+      <p>The fastest way is right inside the app. It takes three steps, and nothing leaves your Mac until you press Send.</p>
+      <ol class="beta-steps">
+        <li><b>Open the command palette.</b> Press <kbd>⇧⌘P</kbd>, type <b>feedback</b>, and choose <b>Send feedback</b>.</li>
+        <li><b>Say what happened.</b> What you did, what you expected, and what happened instead. The app adds its version, macOS version and language below your note; you can see it, and delete it. Add your email only if you’d like a reply.</li>
+        <li><b>Press Send.</b> It comes straight to us. If you left an email, we’ll write back.</li>
+      </ol>
+      <p>Can’t open the app? Email <a href="mailto:support@openmarkdown.dev">support@openmarkdown.dev</a>.</p>
     </section>
 
   </main>

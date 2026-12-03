@@ -1,6 +1,6 @@
 # Connect your agent
 
-Your agent reaches OpenMarkdown through its MCP server, `openmd mcp`. It is the app you already installed, answering over stdio: nothing new is downloaded and nothing goes over the network. Connect once per agent.
+Your agent reaches OpenMarkdown through its MCP server, `openmd mcp`, named `openmarkdown` in every client (it shows as **OpenMarkdown**). It is the app you already installed, answering over stdio: nothing new is downloaded and nothing goes over the network. Connect once per agent.
 
 This works on macOS and Linux. Agents in your own terminal also need the [command-line tool turned on](/docs/start/install/#turn-on-the-command-line-tool).
 
@@ -9,7 +9,7 @@ This works on macOS and Linux. Agents in your own terminal also need the [comman
 On macOS and Linux, the quickest way is the app itself. Press <kbd>⇧⌘A</kbd> to open the intercom: it lists the agents installed on this computer, one row each. A row that still needs OpenMarkdown says so under its name. Clicking it connects OpenMarkdown in the sidebar terminal, then starts the agent:
 
 - Claude Code: installs the plugin (the two commands under [Claude Code](#claude-code) below).
-- Codex: registers the MCP server (`codex mcp add openmd -- openmd mcp`).
+- Codex: registers the MCP server (`codex mcp add openmarkdown -- openmd mcp`).
 
 **See what runs** shows the exact commands before you click, with how to remove them. Gemini CLI and opencode start as they are: connect them by hand below first.
 
@@ -39,19 +39,19 @@ The plugin is Markdown only: no hooks, no scripts that run on their own, no netw
 Tools only, without the skill:
 
 ```sh
-claude mcp add openmd -- openmd mcp
+claude mcp add openmarkdown -- openmd mcp
 ```
 
 ## Codex
 
 ```sh
-codex mcp add openmd -- openmd mcp
+codex mcp add openmarkdown -- openmd mcp
 ```
 
 Or in `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.openmd]
+[mcp_servers.openmarkdown]
 command = "openmd"
 args = ["mcp"]
 ```
@@ -59,13 +59,13 @@ args = ["mcp"]
 ## Gemini CLI
 
 ```sh
-gemini mcp add openmd openmd mcp
+gemini mcp add openmarkdown openmd mcp
 ```
 
 Or in `~/.gemini/settings.json`:
 
 ```json
-{ "mcpServers": { "openmd": { "command": "openmd", "args": ["mcp"] } } }
+{ "mcpServers": { "openmarkdown": { "command": "openmd", "args": ["mcp"] } } }
 ```
 
 ## opencode
@@ -76,7 +76,7 @@ In `opencode.json` (one project) or `~/.config/opencode/opencode.json` (everywhe
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "openmd": { "type": "local", "command": ["openmd", "mcp"], "enabled": true }
+    "openmarkdown": { "type": "local", "command": ["openmd", "mcp"], "enabled": true }
   }
 }
 ```
@@ -90,6 +90,10 @@ Have it start `openmd mcp` over stdio, with no arguments:
 ```
 
 Agents other than Claude Code get the [MCP tools](/docs/reference/mcp-tools/) and no skill; their tool descriptions say when to use each one.
+
+## Connected before 0.16.3?
+
+The server used to be named `openmd`. An entry OpenMarkdown made itself moves to `openmarkdown` the next time you click its row (Codex in the intercom, ChatGPT under **Chat apps**); the click shows `codex mcp remove openmd` and the new `codex mcp add` first. An entry you added by hand stays as it is: remove it (for example `claude mcp remove openmd`, `codex mcp remove openmd`, `gemini mcp remove openmd`) and add it again with the name above, so the client does not list OpenMarkdown twice.
 
 ## Check it worked
 

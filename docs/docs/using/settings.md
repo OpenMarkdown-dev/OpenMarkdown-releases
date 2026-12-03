@@ -9,7 +9,7 @@ Open Settings with the gear in the window's top bar. Changes apply as you make t
 | Appearance | Follow system, Light or Dark. |
 | Language | The interface language. Takes effect after a relaunch. |
 | Margin outline | A faint outline of the note in the left margin. Hides when the window is narrow. |
-| Check spelling | A dotted red line under misspelled words; right-click for suggestions. macOS only. |
+| Check spelling | A dotted red line under misspelled words; right-click for suggestions. macOS and Windows. |
 
 ## Files
 

@@ -2,6 +2,14 @@
 
 What changed in each release, newest first. Download the latest from the [home page](/#download).
 
+## 0.16.3
+
+New UI: Fewer lines. More room to write.
+- Hover Homes to jump between folders
+- Spellcheck, now on Windows
+- Send with Enter or ⌘Enter; IME-safe
+- Notices now wait until you've read them
+
 ## 0.16.2
 
 Meet the new OpenMarkdown MCP, for better co-editing

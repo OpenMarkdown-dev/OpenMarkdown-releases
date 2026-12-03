@@ -165,7 +165,7 @@
             <p><b>Or run it yourself:</b></p>
             <div class="codeblock copyable"><code>claude plugin marketplace add OpenMarkdown-dev/OpenMarkdown-releases
 claude plugin install openmarkdown@openmarkdown</code></div>
-            <p>Want the tools only, without the skill? <code>claude mcp add openmd -- openmd mcp</code></p>
+            <p>Want the tools only, without the skill? <code>claude mcp add openmarkdown -- openmd mcp</code></p>
           </section>
 
           <!-- Codex — MCP only -->
@@ -173,9 +173,9 @@ claude plugin install openmarkdown@openmarkdown</code></div>
             <div class="seg-head"><h3>Codex</h3></div>
             <p class="host-kind">Connects the MCP tools. The skill is Claude Code–only, so Codex won't load it — the tools work the same.</p>
             <p><b>One line:</b></p>
-            <div class="codeblock copyable"><code>codex mcp add openmd -- openmd mcp</code></div>
+            <div class="codeblock copyable"><code>codex mcp add openmarkdown -- openmd mcp</code></div>
             <p><b>Or by hand</b> in <code>~/.codex/config.toml</code>:</p>
-            <div class="codeblock copyable"><code>[mcp_servers.openmd]
+            <div class="codeblock copyable"><code>[mcp_servers.openmarkdown]
 command = "openmd"
 args = ["mcp"]</code></div>
           </section>
@@ -185,11 +185,11 @@ args = ["mcp"]</code></div>
             <div class="seg-head"><h3>Gemini CLI</h3></div>
             <p class="host-kind">Connects the MCP tools. The skill is Claude Code–only, so Gemini won't load it — the tools work the same.</p>
             <p><b>One line:</b></p>
-            <div class="codeblock copyable"><code>gemini mcp add openmd openmd mcp</code></div>
+            <div class="codeblock copyable"><code>gemini mcp add openmarkdown openmd mcp</code></div>
             <p><b>Or by hand</b> in <code>~/.gemini/settings.json</code>:</p>
             <div class="codeblock copyable"><code>{
   "mcpServers": {
-    "openmd": { "command": "openmd", "args": ["mcp"] }
+    "openmarkdown": { "command": "openmd", "args": ["mcp"] }
   }
 }</code></div>
           </section>
@@ -202,7 +202,7 @@ args = ["mcp"]</code></div>
             <div class="codeblock copyable"><code>{
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "openmd": { "type": "local", "command": ["openmd", "mcp"], "enabled": true }
+    "openmarkdown": { "type": "local", "command": ["openmd", "mcp"], "enabled": true }
   }
 }</code></div>
           </section>
@@ -212,7 +212,7 @@ args = ["mcp"]</code></div>
             <div class="seg-head"><h3>Any MCP client</h3></div>
             <p class="host-kind">Anything that speaks MCP can spawn the server. Point it at <code>openmd mcp</code> over stdio — no arguments, no network.</p>
             <div class="codeblock copyable"><code>{ "command": "openmd", "args": ["mcp"] }</code></div>
-            <p>That's the whole contract: a stdio server named <code>openmd</code> running <code>openmd mcp</code>. Consult your client's docs for where its config lives.</p>
+            <p>That's the whole contract: a stdio server named <code>openmarkdown</code> running <code>openmd mcp</code>. Consult your client's docs for where its config lives.</p>
           </section>
 
         </div>

@@ -93,18 +93,18 @@ claude plugin marketplace add OpenMarkdown-dev/OpenMarkdown-releases
 claude plugin install openmarkdown@openmarkdown
 ```
 
-Want the tools only, without the skill? `claude mcp add openmd -- openmd mcp`
+Want the tools only, without the skill? `claude mcp add openmarkdown -- openmd mcp`
 
 ### Codex (MCP only)
 
 ```
-codex mcp add openmd -- openmd mcp
+codex mcp add openmarkdown -- openmd mcp
 ```
 
 Or by hand in `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.openmd]
+[mcp_servers.openmarkdown]
 command = "openmd"
 args = ["mcp"]
 ```
@@ -112,13 +112,13 @@ args = ["mcp"]
 ### Gemini CLI (MCP only)
 
 ```
-gemini mcp add openmd openmd mcp
+gemini mcp add openmarkdown openmd mcp
 ```
 
 Or by hand in `~/.gemini/settings.json`:
 
 ```json
-{ "mcpServers": { "openmd": { "command": "openmd", "args": ["mcp"] } } }
+{ "mcpServers": { "openmarkdown": { "command": "openmd", "args": ["mcp"] } } }
 ```
 
 ### opencode (MCP only)
@@ -130,7 +130,7 @@ No add command — set it in `opencode.json` (project) or
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "openmd": { "type": "local", "command": ["openmd", "mcp"], "enabled": true }
+    "openmarkdown": { "type": "local", "command": ["openmd", "mcp"], "enabled": true }
   }
 }
 ```

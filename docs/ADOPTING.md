@@ -85,7 +85,7 @@ For Claude Code, the full plugin:
 ```
 
 For any other MCP host, connect the same server: `openmd mcp` over stdio (e.g.
-`claude mcp add openmd -- openmd mcp`). Per-host config is on the install page.
+`claude mcp add openmarkdown -- openmd mcp`). Per-host config is on the install page.
 
 ## How to verify the install worked
 
