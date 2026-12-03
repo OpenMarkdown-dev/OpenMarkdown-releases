@@ -7,6 +7,12 @@
 
 Articles on Markdown files and the editors that open them.
 
+### [Stop Claude Code from sending half your prompt: 5 ways to write long prompts](https://openmarkdown.dev/learn/long-prompts-in-claude-code)
+
+Enter sends your prompt in Claude Code. Five ways to write a long one — new lines, pastes, @file, skills and Ctrl+G — and how to make Ctrl+G open a full Markdown editor.
+
+December 3, 2026
+
 ### [Keep your Markdown as written in Decap CMS](https://openmarkdown.dev/learn/decap-cms-markdown-widget)
 
 Why Decap CMS's stock markdown widget rewrites lines you never edited, what we measured in Decap 3.17.3, and how to switch to a widget that leaves the rest of the file alone.

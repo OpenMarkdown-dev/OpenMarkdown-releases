@@ -38,7 +38,7 @@ The file opens in its own tab, in [source mode](/docs/using/editor/#three-modes)
 | You | The tool gets |
 | --- | --- |
 | **Done**, <kbd>⌘↩</kbd>, or close the tab | Your text, saved. `openmd` exits `0` and the tool carries on. |
-| **Discard** | `openmd` exits `3`. Git, for one, then aborts the commit. The file itself is not rolled back. |
+| **Discard** | `openmd` exits `3`. Git, for one, then aborts the commit. Claude Code keeps the prompt as it was before <kbd>⌃G</kbd> and shows a one-line notice, `Openmd quit unexpectedly (exit code 3)`; that notice is expected. The file itself is not rolled back. |
 
 Then the tab closes and you are back where you were.
 
