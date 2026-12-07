@@ -4,15 +4,15 @@ OpenMarkdown edits the Markdown itself. What you see is rendered, and the file o
 
 ## Three modes
 
-The button at the top of the window cycles through three modes. Each tab remembers its own.
+The switch at the top of the window has one part per mode: reading, live preview, source. Click a part to go straight to that mode. In a narrow window the switch becomes one button that steps through the three in the same order. Each tab remembers its own mode.
 
 | Mode | What you see | Editing |
 | --- | --- | --- |
 | **Live preview** (default) | Rendered. The line your cursor is on shows its Markdown, so you can edit it. | Yes |
-| **Source** | Every marker visible, all text one size, with colour for headings, links and code. Good for commit messages and prompts. | Yes |
+| **Source** | Every marker visible, all text one size, with colour for headings, links and code, and line numbers beside the text. Good for commit messages and prompts. | Yes |
 | **Reading** | The clean rendered page, no cursor. | Only task checkboxes |
 
-Switching is instant and keeps your place.
+Switching is instant and keeps your place. The text column stays where it is.
 
 ## Formatting
 
@@ -31,8 +31,9 @@ If a block cannot render, it shows its source instead, so nothing you wrote disa
 
 ## Lists and headings
 
-<kbd>Tab</kbd> and <kbd>⇧Tab</kbd> (or <kbd>⌘]</kbd> and <kbd>⌘[</kbd>) indent and outdent a list item, and numbered lists renumber themselves. <kbd>↩</kbd> on an empty item steps out a level, then out of the list.
+<kbd>Tab</kbd> and <kbd>⇧Tab</kbd> indent and outdent a list item, and numbered lists renumber themselves. <kbd>↩</kbd> on an empty item steps out a level, then out of the list.
 
+<kbd>⌘[</kbd> and <kbd>⌘]</kbd> no longer indent: they go back and forward between files. Use <kbd>Tab</kbd> and <kbd>⇧Tab</kbd> for lists.
 Headings and lists fold. Point at a heading and click the arrow that appears to its left; a folded heading keeps its arrow so you can open it again. Folding only changes the view, never the file.
 
 ## Links

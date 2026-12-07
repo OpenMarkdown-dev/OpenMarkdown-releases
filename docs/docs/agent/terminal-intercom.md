@@ -7,7 +7,7 @@ OpenMarkdown has a terminal of its own, and a small panel next to it, the **inte
 ## Start an agent
 
 1. Press <kbd>⇧⌘A</kbd> to open the agent sidebar. It lists the agents found on this computer, one row each; the one you used last comes first, marked **Last used**.
-2. Click one. A row that still needs OpenMarkdown says so under its name ("Connects OpenMarkdown first"), and the click runs that in the terminal before starting the agent. **See what runs** shows the commands. Gemini CLI and opencode are [connected by hand](/docs/start/connect/) first.
+2. Click one. A row that still needs OpenMarkdown says so under its name ("Connects OpenMarkdown first"), and the click runs that in the terminal before starting the agent. **See what runs** shows the commands. OpenCode needs no step: OpenMarkdown connects it for that session only.
 
 When the sidebar is short (the terminal open beside it), the rows go to one line each, then to one **Start** button whose ▾ lists every agent.
 

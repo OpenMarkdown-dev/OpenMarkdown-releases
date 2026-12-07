@@ -6,7 +6,7 @@ Yes, with no account. If it earns a place in your day, you can [back it](/suppor
 
 ## Does it include an AI?
 
-No. It works with the agent you already use: Claude Code, Codex, Gemini CLI, opencode, or any MCP client. See [Connect your agent](/docs/start/connect/).
+No. It works with the agent you already use: Claude Code, Codex, OpenCode, or any MCP client. See [Connect your agent](/docs/start/connect/).
 
 ## Can I watch my agent write a file live?
 

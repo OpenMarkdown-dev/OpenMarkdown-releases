@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install — OpenMarkdown</title>
-  <meta name="description" content="Install OpenMarkdown for your agent: paste one sentence and it sets itself up, or wire it by hand for Claude Code, Codex, Gemini CLI, opencode, or any MCP client.">
+  <meta name="description" content="Install OpenMarkdown for your agent: paste one sentence and it sets itself up, or wire it by hand for Claude Code, Codex, OpenCode, or any MCP client.">
   <link rel="canonical" href="https://openmarkdown.dev/install">
   <link rel="alternate" type="text/markdown" href="/install.md">
   <meta name="theme-color" content="#17171A">
@@ -43,7 +43,7 @@
     "@type": "WebPage",
     "name": "Install — OpenMarkdown",
     "url": "https://openmarkdown.dev/install",
-    "description": "Install OpenMarkdown for your agent: paste one sentence and it sets itself up, or wire it by hand for Claude Code, Codex, Gemini CLI, opencode, or any MCP client.",
+    "description": "Install OpenMarkdown for your agent: paste one sentence and it sets itself up, or wire it by hand for Claude Code, Codex, OpenCode, or any MCP client.",
     "isPartOf": {
       "@type": "WebSite",
       "name": "OpenMarkdown",
@@ -149,9 +149,8 @@
         <div class="seg-control" role="tablist" aria-label="Your agent">
           <button class="seg-tab on" type="button" role="tab" aria-selected="true" id="hosttab-0" aria-controls="hostpanel-0" data-seg="0">Claude Code</button>
           <button class="seg-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="hosttab-1" aria-controls="hostpanel-1" data-seg="1">Codex</button>
-          <button class="seg-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="hosttab-2" aria-controls="hostpanel-2" data-seg="2">Gemini CLI</button>
-          <button class="seg-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="hosttab-3" aria-controls="hostpanel-3" data-seg="3">opencode</button>
-          <button class="seg-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="hosttab-4" aria-controls="hostpanel-4" data-seg="4">Any MCP client</button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="hosttab-2" aria-controls="hostpanel-2" data-seg="2">OpenCode</button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" tabindex="-1" id="hosttab-3" aria-controls="hostpanel-3" data-seg="3">Any MCP client</button>
         </div>
 
         <div class="seg-panels">
@@ -180,24 +179,10 @@ command = "openmd"
 args = ["mcp"]</code></div>
           </section>
 
-          <!-- Gemini CLI — MCP only -->
+          <!-- OpenCode — MCP only -->
           <section class="seg-panel" id="hostpanel-2" role="tabpanel" aria-labelledby="hosttab-2" data-seg="2">
-            <div class="seg-head"><h3>Gemini CLI</h3></div>
-            <p class="host-kind">Connects the MCP tools. The skill is Claude Code–only, so Gemini won't load it — the tools work the same.</p>
-            <p><b>One line:</b></p>
-            <div class="codeblock copyable"><code>gemini mcp add openmarkdown openmd mcp</code></div>
-            <p><b>Or by hand</b> in <code>~/.gemini/settings.json</code>:</p>
-            <div class="codeblock copyable"><code>{
-  "mcpServers": {
-    "openmarkdown": { "command": "openmd", "args": ["mcp"] }
-  }
-}</code></div>
-          </section>
-
-          <!-- opencode — MCP only -->
-          <section class="seg-panel" id="hostpanel-3" role="tabpanel" aria-labelledby="hosttab-3" data-seg="3">
-            <div class="seg-head"><h3>opencode</h3></div>
-            <p class="host-kind">Connects the MCP tools. The skill is Claude Code–only, so opencode won't load it — the tools work the same.</p>
+            <div class="seg-head"><h3>OpenCode</h3></div>
+            <p class="host-kind">Connects the MCP tools. The skill is Claude Code–only, so OpenCode won't load it — the tools work the same.</p>
             <p>No add command — set it in <code>opencode.json</code> (project) or <code>~/.config/opencode/opencode.json</code> (global):</p>
             <div class="codeblock copyable"><code>{
   "$schema": "https://opencode.ai/config.json",
@@ -208,7 +193,7 @@ args = ["mcp"]</code></div>
           </section>
 
           <!-- Any MCP client — MCP only -->
-          <section class="seg-panel" id="hostpanel-4" role="tabpanel" aria-labelledby="hosttab-4" data-seg="4">
+          <section class="seg-panel" id="hostpanel-3" role="tabpanel" aria-labelledby="hosttab-3" data-seg="3">
             <div class="seg-head"><h3>Any MCP client</h3></div>
             <p class="host-kind">Anything that speaks MCP can spawn the server. Point it at <code>openmd mcp</code> over stdio — no arguments, no network.</p>
             <div class="codeblock copyable"><code>{ "command": "openmd", "args": ["mcp"] }</code></div>

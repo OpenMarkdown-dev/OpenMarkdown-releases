@@ -2,6 +2,14 @@
 
 What changed in each release, newest first. Download the latest from the [home page](/#download).
 
+## 0.16.4
+
+Intercom 2.0: fewer tokens, true status, and a Stop button
+- No more listening loop: the app hands your message to the agent when it's free
+- Listening / busy now shows what the agent is really doing; press Stop to end its turn
+- Works with your favorite: Claude Code, Codex and OpenCode, or an @agent task in a note
+- Back and forward arrows at the top left; line numbers in source mode
+
 ## 0.16.3
 
 New UI: Fewer lines. More room to write.

@@ -2,7 +2,7 @@
 
 OpenMarkdown is a feather-light, local-first Markdown editor — fast enough that you and your agent stay on the same page.
 
-Your notes are plain `.md` files on your disk. OpenMarkdown renders them as you type. Your agent (Claude Code, Codex, Gemini CLI, or anything that speaks MCP) edits the same files, and you see its changes the moment they land. The file is what you share; the app shows it to both of you.
+Your notes are plain `.md` files on your disk. OpenMarkdown renders them as you type. Your agent (Claude Code, Codex, OpenCode, or anything that speaks MCP) edits the same files, and you see its changes the moment they land. The file is what you share; the app shows it to both of you.
 
 ## No AI inside
 

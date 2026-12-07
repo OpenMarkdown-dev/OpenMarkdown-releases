@@ -2,7 +2,7 @@
 
 > A feather-light, local-first Markdown editor — native on macOS, Linux, and
 > Windows — built for you and your agent to share one file. It ships no AI of its own — it runs on the coding
-> agent you already use (Claude Code, Codex, Gemini CLI, opencode, or any MCP
+> agent you already use (Claude Code, Codex, OpenCode, or any MCP
 > client) and gives it a place to render, read, and edit the same `.md` file you
 > are looking at. Plain files on disk, no account, no telemetry.
 
@@ -20,7 +20,7 @@ Linux, and Windows. The `openmd` CLI and MCP agent bridge work on macOS and Linu
 on Windows the app is the editor without them.
 
 ## Docs
-- [Install](https://openmarkdown.dev/install.md): per-host setup for Claude Code, Codex, Gemini CLI, opencode, and any MCP client, plus the agent-run first-note walkthrough.
+- [Install](https://openmarkdown.dev/install.md): per-host setup for Claude Code, Codex, OpenCode, and any MCP client, plus the agent-run first-note walkthrough.
 - [Docs](https://openmarkdown.dev/docs/index.md): the documentation home. Every docs page has a Markdown twin at the same path with `.md`.
 - [Connect your agent](https://openmarkdown.dev/docs/start/connect.md): per-host setup, for humans.
 - [Watch Claude Code edit your files live](https://openmarkdown.dev/docs/agent/watch-claude-code-live.md): three steps to see the Markdown Claude Code writes, rendered, as it writes it.

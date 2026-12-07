@@ -109,19 +109,7 @@ command = "openmd"
 args = ["mcp"]
 ```
 
-### Gemini CLI (MCP only)
-
-```
-gemini mcp add openmarkdown openmd mcp
-```
-
-Or by hand in `~/.gemini/settings.json`:
-
-```json
-{ "mcpServers": { "openmarkdown": { "command": "openmd", "args": ["mcp"] } } }
-```
-
-### opencode (MCP only)
+### OpenCode (MCP only)
 
 No add command — set it in `opencode.json` (project) or
 `~/.config/opencode/opencode.json` (global):

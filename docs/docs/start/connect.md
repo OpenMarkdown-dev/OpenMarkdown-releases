@@ -11,7 +11,7 @@ On macOS and Linux, the quickest way is the app itself. Press <kbd>⇧⌘A</kbd>
 - Claude Code: installs the plugin (the two commands under [Claude Code](#claude-code) below).
 - Codex: registers the MCP server (`codex mcp add openmarkdown -- openmd mcp`).
 
-**See what runs** shows the exact commands before you click, with how to remove them. Gemini CLI and opencode start as they are: connect them by hand below first.
+**See what runs** shows the exact commands before you click, with how to remove them. OpenCode needs no step: when the intercom starts it, OpenMarkdown is connected for that one session, and your OpenCode config is left as it is.
 
 ## Let your agent do it
 
@@ -56,19 +56,7 @@ command = "openmd"
 args = ["mcp"]
 ```
 
-## Gemini CLI
-
-```sh
-gemini mcp add openmarkdown openmd mcp
-```
-
-Or in `~/.gemini/settings.json`:
-
-```json
-{ "mcpServers": { "openmarkdown": { "command": "openmd", "args": ["mcp"] } } }
-```
-
-## opencode
+## OpenCode
 
 In `opencode.json` (one project) or `~/.config/opencode/opencode.json` (everywhere):
 
@@ -93,7 +81,7 @@ Agents other than Claude Code get the [MCP tools](/docs/reference/mcp-tools/) an
 
 ## Connected before 0.16.3?
 
-The server used to be named `openmd`. An entry OpenMarkdown made itself moves to `openmarkdown` the next time you click its row (Codex in the intercom, ChatGPT under **Chat apps**); the click shows `codex mcp remove openmd` and the new `codex mcp add` first. An entry you added by hand stays as it is: remove it (for example `claude mcp remove openmd`, `codex mcp remove openmd`, `gemini mcp remove openmd`) and add it again with the name above, so the client does not list OpenMarkdown twice.
+The server used to be named `openmd`. An entry OpenMarkdown made itself moves to `openmarkdown` the next time you click its row (Codex in the intercom, ChatGPT under **Chat apps**); the click shows `codex mcp remove openmd` and the new `codex mcp add` first. An entry you added by hand stays as it is: remove it (for example `claude mcp remove openmd` or `codex mcp remove openmd`) and add it again with the name above, so the client does not list OpenMarkdown twice.
 
 ## Check it worked
 

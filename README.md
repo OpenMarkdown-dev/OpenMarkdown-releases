@@ -55,7 +55,7 @@
 | | What it's for | Where |
 | --- | --- | --- |
 | ✍️ **[Live preview](#live-preview)** | Type Markdown, see it rendered in place; one button cycles live / source / reading | macOS · Windows · Linux |
-| 🤖 **[Your agent, in the sidebar](#your-agent-in-the-sidebar)** | Run Claude Code, Codex, Gemini CLI or opencode in a tab; it answers you in the sidebar | macOS · Linux |
+| 🤖 **[Your agent, in the sidebar](#your-agent-in-the-sidebar)** | Run Claude Code, Codex or OpenCode in a tab; it answers you in the sidebar | macOS · Linux |
 | ⌘ **[⌘P for everything](#p-for-everything)** | Files, headings, commands — one palette, no mouse | macOS · Windows · Linux |
 | 📄 **[Plain files on your disk](#plain-files-on-your-disk)** | Every note is a `.md` file; no account, no sync, no telemetry | macOS · Windows · Linux |
 
@@ -67,7 +67,7 @@ Type Markdown, see it rendered in place. One button cycles live / source / readi
 
 ### Your agent, in the sidebar
 
-Start Claude Code, Codex, Gemini CLI, or opencode in a terminal tab inside the window. It answers you in the sidebar; when it finishes or replies while you're elsewhere, the menu-bar icon gets a dot. macOS and Linux.
+Start Claude Code, Codex, or OpenCode in a terminal tab inside the window. It answers you in the sidebar; when it finishes or replies while you're elsewhere, the menu-bar icon gets a dot. macOS and Linux.
 
 <img alt="A note beside a terminal tab in the sidebar" src="docs/assets/screens/terminal.png" width="640">
 
