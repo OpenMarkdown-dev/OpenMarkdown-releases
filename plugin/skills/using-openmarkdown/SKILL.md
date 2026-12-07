@@ -1,6 +1,6 @@
 ---
 name: using-openmarkdown
-description: Use when producing or editing markdown documents for a user who has OpenMarkdown installed — put documents in front of them via open_file/reveal, sense what they are looking at via get_context, find notes on this computer and in their cloud copy via list_files/search, edit notes they may have open with content-anchored edit_note edits (exact text, or a section) instead of whole-file rewrites, respond correctly to running:false/degraded/NO_WINDOW states instead of retrying or guessing, and — only when the user asks you to watch or listen — hold a file open as a live inbox, or their workspace sidebar open as an intercom, with wait_for_change instead of polling.
+description: Use when producing or editing markdown documents for a user who has OpenMarkdown installed — put documents in front of them via open_file/reveal, sense what they are looking at via get_context, find notes on this computer and in their cloud copy via list_files/search, edit notes they may have open with content-anchored edit_note edits (exact text, or a section) instead of whole-file rewrites, respond correctly to running:false/degraded/NO_WINDOW states instead of retrying or guessing, answer messages from the user's OpenMarkdown sidebar (a user message starting with [OpenMarkdown intercom]) with post_message, and — only when the user asks you to watch a file — hold it open as a live inbox with wait_for_change instead of polling.
 ---
 
 # Using OpenMarkdown as a shared whiteboard
@@ -24,7 +24,7 @@ Right after the plugin/MCP is first installed, your job is small: **open the Wel
 - The user asks about their OpenMarkdown plan or storage → `my_account`.
 - The user wants a whole folder in front of them (not one file) → `open_folder`.
 - The user has **explicitly asked you to watch** a file → **see `references/watch-loop.md`** (the co-edit inbox loop, `@agent` markers). Never enter a watch on your own initiative.
-- The user has **explicitly asked you to listen** on their workspace sidebar → **see `references/intercom.md`** (the message loop and the rules for what you say back). Never enter it on your own initiative.
+- You receive a user message starting with `[OpenMarkdown intercom]` → the user is talking to you from OpenMarkdown's sidebar: **follow `references/intercom.md`** (how to read it, and the rules for what you say back with `post_message`). Never wait or loop to receive these — they arrive on their own while you are idle.
 - Something needs doing in the app that no dedicated tool covers → `run_app_command`, but see the escape-hatch discipline below.
 
 ## Reading the states

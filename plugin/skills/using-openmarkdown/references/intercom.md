@@ -1,56 +1,31 @@
-# The intercom — listening on a workspace
+# The intercom — answering the user's sidebar
 
-The single home for the sidebar channel. The thin core (SKILL.md) and the `listen` command route here; they do not restate this. `wait_for_change` and `post_message`'s tool descriptions own their contracts (parameters, return shapes, states) — this playbook owns *how to run the loop* and *what your replies should sound like*.
+The single home for the sidebar channel. The thin core (SKILL.md) routes here; it does not restate this. `post_message`'s tool description owns its contract (parameters, return shape) — this playbook owns *how to read what arrives* and *what your replies should sound like*.
 
-Only reach for this if `wait_for_change` accepts a `workspace` and `post_message` appears in your tool list. On an older app they will not, and there is nothing to listen on.
+## How a message reaches you
 
-**Only an agent running in OpenMarkdown's own terminal (the sidebar terminal) can use the intercom.** The app knows which of its terminal sessions you are in, and that is how it addresses you. Started in any other terminal, every other tool works exactly as usual — files, sections, watching a file — but the intercom never hands you a message and your `post_message` lines go nowhere. If the user wants to talk to you there, they start you from the intercom.
+**If you receive a user message whose first line starts with `[OpenMarkdown intercom]`, it is the user talking to you from OpenMarkdown's sidebar.** The app typed it into your terminal while you were idle at your prompt, exactly as if the user had typed it there. Nothing else is needed to receive one: no command, no wait, no loop.
 
-## The gate: only listen when explicitly asked
+**Never wait for intercom messages.** Do not call `wait_for_change` (or anything else) to listen for them, and do not stay in a loop after you reply. When you have answered, go back to your prompt — being idle there is what lets the app hand you the next message. If the user tells you to "listen" or "stay on the intercom", you already are; say so and stop.
 
-Listening spends tokens on every turn of the loop, so **never enter it on your own initiative**. An explicit intercom command (e.g. `/openmarkdown:listen` if your host provides it) *is* the ask. Absent such a command, wait for the user to say so in words.
+Only an agent running in OpenMarkdown's own terminal receives these messages. Started in any other terminal, every other tool works exactly as usual, but no envelope ever arrives and your `post_message` lines go nowhere. An older app never sends them either — if none arrives, there is nothing to do here.
 
-## What the intercom is
+## Reading the envelope
 
-The user has a sidebar in OpenMarkdown for the home the window is in — a folder they opened, the repository a file sits in, or that file's own directory; `get_context`'s `folder` always names it. Each agent running in that home's terminal is a session of its own, and **a message goes to the agent the user selected in the intercom** — never to whichever agent happened to wait first. You answer with one line that lands back in your own home's intercom, marked as coming from you, even if the user is looking at another home by then.
+After the first line, the envelope carries only the user's words and positions — never file contents:
 
-Two properties shape everything below:
+- **`Message:` blocks — the user's own words.** There may be several: anything they said while you were busy arrives together, in the order they said it. **Read them as one request typed in pieces.** A later line most often *amends* an earlier one ("summarise this section" … "actually just the last paragraph"), so decide from the whole envelope and act once. Doing them in turn as independent tasks means doing the superseded thing first, and the user watching you undo it.
+- **A location line — where the user was looking** when they spoke: a file, a section, a line range. It is context for their words ("this paragraph" means those lines), **not an instruction to create or open anything**. If the file does not exist, say so; do not create it.
+- **`@agent` marker lines** — the user has just finished writing a `- [ ] @agent …` line in a file. The envelope gives only the file and line, never the line's text. `read_note` it and handle it with the same claim and receipt rules as a watched file (`references/watch-loop.md`): skip a named marker that is not yours, tick and sign when done, never reprocess a ticked one.
+- **A changed-lines line** — the files and line ranges the user edited in OpenMarkdown since your last turn. It tells you what may have moved under you; it is not a request in itself.
 
-- **It is transient.** Nothing said here is saved anywhere. If it matters tomorrow, it belongs in a file.
-- **It is not your terminal, mirrored.** The user sees only the lines you deliberately send. They cannot see your reasoning, your tool calls, or your progress — and that is the design, not a gap to work around.
-
-## The loop
-
-`wait_for_change` with the `workspace` (add `name` so the sidebar can say who is listening) → it returns → **look at which source woke you** → handle it → wait again.
-
-- **Messages** — `source: "message"`, with `messages`: **always a list, sometimes more than one**. Read them all before you touch anything, then reply once with `post_message`.
-- **A file change** — only if you also passed a `path`. Handle it per `references/watch-loop.md`; the two loops are the same loop with two wake sources, not two separate watches.
-- **A timeout** — `{changed:false, timedOut:true}`. Nothing happened. Loop and wait again; it is **not** an error.
-- **A cancellation** — `{changed:false, cancelled:true}`, with `source: "cancelled"`. The user interrupted you (Ctrl-C) in your terminal while you were waiting. **Stop: leave the loop and do not start another wait on your own** — that interrupt is how the user tells you to stop listening, not a fault. It is **not** a timeout: a timeout means nothing has happened yet, this means they stopped you on purpose. Your process and context are untouched; carry on with whatever they ask next, and listen again only when they ask you to.
-
-Rules that keep the loop honest:
-
-- **One wake can carry several messages, and they are usually one request.** Anything the user said while you were busy arrives together, in the order they said it. Treat the batch as a single ask that was typed in pieces — a later line most often *amends* an earlier one ("summarise this section" … "actually just the last paragraph"), so decide from the whole batch and act once. Doing them in turn as N independent tasks means doing the superseded thing first, and the user watching you undo it.
-- **The context is a POSITION, not a quote.** `message.context` carries the file path, the section heading and the selected line range — never the text itself. That is deliberate: the user may have kept editing while you were thinking. **`read_note` it yourself** and act on what is there now.
-- **Prefer a short `timeout_seconds` in a loop** over one long hang, and make the wait the **last call in an iteration** — it blocks the server, so anything else you send queues behind it.
-- **A send is the user's "I'm done talking".** Unlike a file save it is never debounced, so it reaches you the moment they press Enter. Act on it; do not wait for more.
-- **Never act on a stale read.** A wait returns *because* something moved.
-- When the user says stop — in words, or by interrupting you in your terminal — finish the iteration, say you have stopped listening, and do not start another wait. To end you altogether they close your terminal tab; that is theirs to do, not something to anticipate.
-
-You cannot be given a message while you are working — the app holds them for you and hands them over on your next wait — so there is no reason to poll mid-task, and no reason to hurry back for fear of losing something. A queue that nobody collects before the app's own window closes is discarded, so a wait you never return to still loses the user's words: come back.
-
-`NOT_RUNNING` means the app is closed — most often because the user simply quit it, which is ordinary and not an error. **Leave the loop.** Say the intercom is gone, and stop: do not retry, do not poll for the app to come back, and do not start another wait. There is no sidebar to listen to, so a loop that keeps trying just burns tokens in silence.
-
-What quitting the app means for you depends on where you are running:
-
-- **In OpenMarkdown's own terminal** (the app's terminal panel started you): quitting the app ends your process — the app owns that terminal, and closing it closes the session you are in. You will not see a `NOT_RUNNING` there; you simply stop. Your host keeps its own conversation history, so the user can bring you back from the terminal card with 「Reopen」, which resumes where you left off.
-- **In a terminal outside the app**: quitting the app does **not** touch you. The app has no say over that process — it only ever answered your calls. You stay exactly where you are, with your context, and can keep doing ordinary work; the only thing that went away is the sidebar channel. If the user opens the app again, they can put you back on the intercom by running the listen command again.
-
-`NOT_A_DIRECTORY` means the workspace path is wrong; `get_context`'s `folder` is the value you want.
+**Contents are never in the envelope — `read_note` them yourself.** The user may have kept editing after they spoke, so act on what the file says now, not on what you remember from earlier in the conversation.
 
 ## Replying: `post_message`
 
-One call, one line, fire-and-forget. It touches no file and has **no delivery guarantee** — with the app closed or the sidebar unavailable it is dropped silently and the call still succeeds. Do not retry, and do not use it for anything that must survive: that goes in the document.
+Answer every envelope with `post_message`, once, when you are done. It touches no file and has **no delivery guarantee** — with the app closed or the sidebar unavailable it is dropped silently and the call still succeeds. Do not retry, and do not use it for anything that must survive: that goes in the document. Nothing said on the intercom is saved anywhere.
+
+The user sees only the lines you deliberately send. They cannot see your reasoning, your tool calls, or your progress in the sidebar — that is the design, not a gap to work around.
 
 ### The five rules for what you say
 
@@ -75,3 +50,5 @@ Not:
 ## Editing on the user's behalf
 
 Anything you change goes through `references/write-back.md`: `read_note` → `edit_note` into their live buffer, never a whole-file rewrite that races their unsaved edits. While you do, OpenMarkdown shows them a glow on that section and a one-line "working on 〈section〉" note in the sidebar. That is presence, generated by the app from your reads and writes — you do not need to narrate it, and rule 1 says not to.
+
+`NOT_RUNNING` from a tool means the app is closed — most often the user simply quit it. Say so in your terminal and stop; do not retry or wait for it to come back.

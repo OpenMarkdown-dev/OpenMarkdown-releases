@@ -154,17 +154,19 @@ box. The last section tries this.
 ## Ask it: talk in the sidebar
 *Shows: the agent sidebar — a conversation that never leaves this window.*
 
-Put your cursor in this section, open the sidebar (`⌘⇧A`), and send:
+Put your cursor in this section, open the sidebar (`⌘⇧A`), start an agent there
+if none is running, and send:
 
 ```
-Listen to me here. What is this section for?
+What is this section for?
 ```
 
 The sidebar attaches **where you are** (file + section), not the text — the agent
 reads it fresh. Its replies are short and land in the sidebar; anything worth
 keeping it writes into the file. The chat itself is not saved.
 
-(On Claude Code, `/openmarkdown:listen` starts listening in one step.)
+(Nothing to set up: an agent started from the sidebar gets what you send the
+moment it is idle at its prompt; while it works, your words wait in line.)
 
 ## Ask it: build the hero
 *Shows: your agent writing into this file — you watch it appear.*

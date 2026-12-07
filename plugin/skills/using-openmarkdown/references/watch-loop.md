@@ -8,9 +8,11 @@ Standing watch spends tokens on every save, so **never enter it on your own init
 
 Only reach for this if `wait_for_change` actually appears in your tool list.
 
+This loop watches **one file** for the user's saves. It is never how you receive intercom messages — those arrive as a normal user message in your terminal (`references/intercom.md`), and you must not wait for them.
+
 ## The loop
 
-`wait_for_change` on the file → it returns → **re-read the file** (`read_note`, or your own file tools if the app is closed) → act on what's new → wait again.
+`wait_for_change` on the file's `path` → it returns → **re-read the file** (`read_note`, or your own file tools if the app is closed) → act on what's new → wait again.
 
 - The return tells the two cases apart: a real change is `{changed:true}` (a delete is `{changed:true, exists:false}`); a clean `{changed:false, timedOut:true}` just means nothing moved before the timeout — loop and wait again, it is **not** an error.
 - **Always re-read before acting.** A wait only returns *because* something moved, so whatever you cached before it is stale by definition.
@@ -29,6 +31,8 @@ The convention for the user to hand you work in-band is a checklist item address
 
 - `- [ ] @agent <request>` — a bare marker any watching agent may take.
 - `- [ ] @agent(<name>) <request>` — a named marker only the agent with that name should take; leave others' alone.
+
+**Running in OpenMarkdown's own terminal, you do not need to watch for markers.** When the user finishes writing a new `@agent` line, the app hands it to you as an intercom envelope that gives only the file and line (`references/intercom.md`); read it and handle it with exactly the rules below. Watching is for agents outside the app, or when the user explicitly asks you to watch the file anyway.
 
 When you finish one, **tick it and sign** as the receipt, e.g. `- [x] @agent summarize the notes above ✓claude 2026-07-11`. A ticked marker is done — **never reprocess it**. That idempotence is what makes your own write-back safe: you save, the save wakes you, you re-read, see only ticked markers, and wait again.
 

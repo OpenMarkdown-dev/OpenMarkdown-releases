@@ -1,7 +1,7 @@
 {
   "name": "openmarkdown",
-  "version": "0.6.4",
-  "description": "Use OpenMarkdown as a shared whiteboard with the user: preview and reveal markdown you produce, sense what they are looking at, and hand decisions back through their editor. Requires the OpenMarkdown app 0.16.2 or later.",
+  "version": "0.7.0",
+  "description": "Use OpenMarkdown as a shared whiteboard with the user: preview and reveal markdown you produce, sense what they are looking at, and hand decisions back through their editor. Requires the OpenMarkdown app 0.16.4 or later.",
   "author": {
     "name": "Xueyan Zhang"
   }
