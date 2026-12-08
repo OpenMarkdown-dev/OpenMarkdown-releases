@@ -10,8 +10,6 @@ Inside the sidebar terminal, <kbd>⌃</kbd> combinations go to the terminal, exc
 | --- | --- | --- |
 | Next tab | <kbd>⌃⇥</kbd> or <kbd>⌥⌘→</kbd> | <kbd>Ctrl+⇥</kbd> or <kbd>Alt+Ctrl+→</kbd> |
 | Previous tab | <kbd>⌃⇧⇥</kbd> or <kbd>⌥⌘←</kbd> | <kbd>Ctrl+Shift+⇥</kbd> or <kbd>Alt+Ctrl+←</kbd> |
-| Back | <kbd>⌘[</kbd> | <kbd>Ctrl+[</kbd> |
-| Forward | <kbd>⌘]</kbd> | <kbd>Ctrl+]</kbd> |
 | Reopen closed tab | <kbd>⇧⌘T</kbd> | <kbd>Shift+Ctrl+T</kbd> |
 | Open palette | <kbd>⌘P</kbd> | <kbd>Ctrl+P</kbd> |
 | Open command palette | <kbd>⇧⌘P</kbd> | <kbd>Shift+Ctrl+P</kbd> |

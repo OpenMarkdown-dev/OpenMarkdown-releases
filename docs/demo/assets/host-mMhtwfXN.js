@@ -1,0 +1,1 @@
+import{S as i,d as s}from"./outline-BHgBqVuF.js";const n=s.define(),f=i.define({create:()=>({docPath:null,mode:"live",host:{},editable:!0}),update(e,t){for(const o of t.effects)o.is(n)&&(e=o.value);return e}});function d(e){const t=e.field(f,!1);return{docPath:t?.docPath??null,mode:t?.mode??"live"}}function r(e){return e.field(f,!1)?.host??{}}export{f as a,d as e,r as h,n as s};

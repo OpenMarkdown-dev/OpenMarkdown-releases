@@ -31,9 +31,10 @@ If a block cannot render, it shows its source instead, so nothing you wrote disa
 
 ## Lists and headings
 
-<kbd>Tab</kbd> and <kbd>⇧Tab</kbd> indent and outdent a list item, and numbered lists renumber themselves. <kbd>↩</kbd> on an empty item steps out a level, then out of the list.
+<kbd>Tab</kbd> and <kbd>⇧Tab</kbd> (or <kbd>⌘]</kbd> and <kbd>⌘[</kbd>) indent and outdent a list item, and numbered lists renumber themselves. <kbd>↩</kbd> on an empty item steps out a level, then out of the list.
 
-<kbd>⌘[</kbd> and <kbd>⌘]</kbd> no longer indent: they go back and forward between files. Use <kbd>Tab</kbd> and <kbd>⇧Tab</kbd> for lists.
+To go back and forward between files, use the arrows at the top left; <kbd>⌘[</kbd> and <kbd>⌘]</kbd> are for lists.
+
 Headings and lists fold. Point at a heading and click the arrow that appears to its left; a folded heading keeps its arrow so you can open it again. Folding only changes the view, never the file.
 
 ## Links
