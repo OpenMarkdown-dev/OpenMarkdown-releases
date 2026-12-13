@@ -14,6 +14,8 @@ Older versions are on the [releases page](https://github.com/OpenMarkdown-dev/Op
 
 ## Windows: what you get
 
+Windows may say “Windows protected your PC” the first time you run the installer — click **More info**, then **Run anyway**.
+
 On Windows, OpenMarkdown is a full Markdown editor: open a `.md` by double-clicking it. Working with an agent — the MCP server, the sidebar terminal and the intercom — runs on macOS and Linux only. To use it from Windows today, run the Linux build under [WSL](https://learn.microsoft.com/windows/wsl/install). See [Platform support](/docs/reference/platforms/).
 
 ## First launch

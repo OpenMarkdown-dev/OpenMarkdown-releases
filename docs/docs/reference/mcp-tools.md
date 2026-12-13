@@ -20,7 +20,7 @@ To connect an agent, see [Connect your agent](/docs/start/connect/).
 | [`run_app_command`](#run_app_command) | Run an OpenMarkdown app command by id (pick from get_context's availableCommands). |
 | [`wait_for_change`](#wait_for_change) | Block until one file's content changes, so you can react to the user's edits without polling. |
 | [`post_message`](#post_message) | Say one line back to the user in OpenMarkdown's agent sidebar (the intercom). |
-| [`my_account`](#my_account) | The user's OpenMarkdown account, through the app: whether they are signed in to OpenMarkdown Anywhere and, if so, the plan (free or Anywhere+), when it ends, storage used and its limit, and history days. |
+| [`my_account`](#my_account) | The user's OpenMarkdown account, through the app: whether they are signed in to OpenMarkdown Anywhere and, if so, the plan (Anywhere Free or Anywhere+), when it ends, storage used and its limit, and history days. |
 
 ## list_files
 
@@ -128,6 +128,6 @@ Say one line back to the user in OpenMarkdown's agent sidebar (the intercom) —
 
 ## my_account
 
-The user's OpenMarkdown account, through the app: whether they are signed in to OpenMarkdown Anywhere and, if so, the plan (free or Anywhere+), when it ends, storage used and its limit, and history days. Use it for questions like "when does my plan end?" or "how much space is left?". Signed out → signedIn:false and how to sign in; available:false means this OpenMarkdown has no cloud features. It cannot upgrade, renew or cancel: point the user to the account page in the app. Read-only.
+The user's OpenMarkdown account, through the app: whether they are signed in to OpenMarkdown Anywhere and, if so, the plan (Anywhere Free or Anywhere+), when it ends, storage used and its limit, and history days. Use it for questions like "when does my plan end?" or "how much space is left?". Signed out → signedIn:false and how to sign in; available:false means this OpenMarkdown has no cloud features. It cannot upgrade, renew or cancel: point the user to the account page in the app. Read-only.
 
 No parameters.
