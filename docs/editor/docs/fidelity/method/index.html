@@ -217,7 +217,7 @@ different when the saved file is reopened.</li>
 <td><strong>OpenMarkdown</strong></td>
 <td>byte-identical; 0 of 22 features changed</td>
 <td>only the word changed</td>
-<td>the whole table re-aligned (4 lines); alignment colons and <code dir="auto">|</code> kept</td>
+<td>the whole table re-aligned (4 lines; 0.1.3, see the caveats); alignment colons and <code dir="auto">|</code> kept</td>
 </tr>
 <tr>
 <td><strong>Atomic Editor</strong></td>
@@ -504,8 +504,11 @@ reports a parse error on the reference link and renders nothing after it.</p>
 <ul>
 <li><strong>Atomic Editor ties with us.</strong> It is also built on CodeMirror and edits the text itself. The
 split here is editing the text against editing a tree, not us against everyone.</li>
-<li><strong>Table edits:</strong> editing one cell in OpenMarkdown re-aligns that whole table (4 lines in this
-file). Atomic changes 2 lines there, but drops the column alignment.</li>
+<li><strong>Table edits:</strong> in this run (0.1.3), editing one cell in OpenMarkdown re-aligned that whole
+table (4 lines in this file). Atomic changes 2 lines there, but drops the column alignment.
+Since 0.2.0 a cell edit whose new text fits its column, like this one, changes only that cell's
+line. One that no longer fits widens its column in every row, unless the host turns that off
+(<code dir="auto">tables: { widenColumns: false }</code>); see <a href="/editor/docs/fidelity/">Fidelity</a>.</li>
 <li><strong>The test file is ours.</strong> It uses valid but less common syntax on purpose: setext headings, <code dir="auto">+</code>
 lists, reference links. A file written in one canonical style (ATX headings, <code dir="auto">-</code> lists, <code dir="auto">**</code>,
 padded tables) loses much less in a tree editor. A fair summary is "tree editors normalize your
@@ -527,7 +530,8 @@ fidelity tests cover it separately.</li>
 <ul>
 <li><strong>The tie with Atomic Editor</strong> on open → save and on a prose edit. Do not read these results as
 "the one editor that keeps your file".</li>
-<li><strong>Table edits</strong> rewrite more bytes than Atomic's (4 lines against 2), by design.</li>
+<li><strong>Table edits</strong> rewrote more bytes than Atomic's in this run (4 lines against 2), as 0.1.3
+re-aligned the whole table. Today the same edit changes only its own line.</li>
 <li><strong><code dir="auto">\|</code> inside inline code in a table</strong> displays as <code dir="auto">a\|b</code> in OpenMarkdown. GFM reads that cell as
 <code dir="auto">a|b</code>, and Milkdown, MDXEditor and Toast UI display it that way. The bytes are kept, but the
 display is wrong.</li>

@@ -46,6 +46,7 @@
         "url": "https://openmarkdown.dev/learn/source-vs-tree-markdown-editors",
         "image": "https://openmarkdown.dev/learn/media/source-vs-tree-markdown-editors-cover.png",
         "datePublished": "2026-11-14",
+        "dateModified": "2026-12-14",
         "author": {
           "@type": "Person",
           "name": "Xueyan Zhang"
@@ -142,7 +143,7 @@
     <header class="guide-hero learn-hero">
       <a class="back-home" href="/learn/">← Learn</a>
       <h1 id="source-based-vs-tree-based-markdown-editors-a-deep-dive-into-how-they-handle-your-files">Source-based vs tree-based Markdown editors: a deep dive into how they handle your files</h1>
-      <p class="learn-meta"><time datetime="2026-11-14">November 14, 2026</time> · 8 min read</p>
+      <p class="learn-meta"><time datetime="2026-11-14">November 14, 2026</time> · Updated <time datetime="2026-12-14">December 14, 2026</time> · 8 min read</p>
     </header>
 
     <!-- The renderer's output, not re-indented: indenting would change the text inside <pre>. -->
@@ -207,7 +208,7 @@
 <p>If the parser has no node for a construct, the construct has nowhere to live in the tree. Frontmatter is the clearest case. In the configurations we tested, Milkdown, Toast UI and Tiptap had no frontmatter node, so the YAML block was read as ordinary Markdown: the <code>---</code> lines became horizontal rules or heading underlines. Toast UI also dropped the <code>&lt;div&gt;</code> of an HTML block and joined lines that ended in a hard break, so &quot;hard break&quot; and &quot;next line&quot; became one word. Tiptap turned the same HTML block into bold text. MDXEditor did not know what to do with a reference link and refused the file.</p>
 <h3 id="escaping-on-the-way-out-changes-the-meaning">Escaping on the way out changes the meaning</h3>
 <p>The serializer escapes characters it thinks are dangerous, and sometimes that changes what the text means. Milkdown, MDXEditor and Tiptap wrote the GitHub callout <code>&gt; [!NOTE]</code> as <code>&gt; \[!NOTE]</code>, which GitHub shows as plain text. MDXEditor wrote inline math <code>$E = mc^2$</code> as <code>$E \= mc^2$</code>, which a TeX renderer reads differently. Toast UI escaped reference links into literal brackets, and it also removed the escape in <code>`a\|b`</code> inside a table, so the cell splits in two when the file is reopened.</p>
-<p>Source-based editors avoid all three groups because nothing is rebuilt. They have costs of their own. Ours re-aligns a whole table when you edit one cell and leave it, so a one-cell change rewrote 4 lines in a third test. Atomic changed only 2, but it replaced the alignment row with <code>| --- | --- | --- |</code> and the columns lost their alignment; ours kept the alignment colons. The run also showed two display bugs in our editor: an escaped pipe inside inline code in a table is shown with its backslash, and double-clicking inside a table cell places the cursor instead of selecting the word.</p>
+<p>Source-based editors avoid all three groups because nothing is rebuilt. They have costs of their own. Ours, in the version we tested (0.1.3), re-aligned a whole table when you edited one cell and left it, so a one-cell change rewrote 4 lines in a third test. Since editor 0.2.0 that edit changes only its own line. Atomic changed only 2, but it replaced the alignment row with <code>| --- | --- | --- |</code> and the columns lost their alignment; ours kept the alignment colons. The run also showed two display bugs in our editor: an escaped pipe inside inline code in a table is shown with its backslash, and double-clicking inside a table cell places the cursor instead of selecting the word.</p>
 <p>Configuration matters too. Each tree-based editor can be extended, and community plugins exist for frontmatter in Tiptap and Toast UI. More plugins would fix some of the losses above. They would not change the rewrites in the first group, which come from writing Markdown out of a tree.</p>
 <h2 id="which-kind-to-choose">Which kind to choose</h2>
 <p>If Markdown is only the input format for something else, such as a forum post, a comment box or a CMS field, either kind works, and a tree-based editor usually gives you more editing features. Nobody will look at the raw text again.</p>

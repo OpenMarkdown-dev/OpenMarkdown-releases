@@ -2017,7 +2017,7 @@ wrote it.
 
 This is the whole claim. Every sentence is backed by a test:
 
-> OpenMarkdown edits your Markdown source text directly; it never rebuilds the file from a document tree. Open and save without editing, and the file is byte-for-byte what it was: line endings (LF / CRLF), BOM, final newline, whitespace, tabs, escapes and Unicode spelling untouched. When you edit, only what you touched changes, with a few exceptions, each pinned by a test: editing a cell of an aligned table re-pads that cell when you leave it, and widens that one column when the new text no longer fits; table commands change only the rows or column they act on, in the table's own style; indenting a list item or pressing Enter in a numbered list renumbers the affected items; Enter in a list item drops trailing spaces before the cursor; a file with mixed line endings gets uniform ones once you edit it; typing on a lone blank line between two blocks adds a line break after that line, so the block below stays separate.
+> OpenMarkdown edits your Markdown source text directly; it never rebuilds the file from a document tree. Open and save without editing, and the file is byte-for-byte what it was: line endings (LF / CRLF), BOM, final newline, whitespace, tabs, escapes and Unicode spelling untouched. When you edit, only what you touched changes, with a few exceptions, each pinned by a test: editing a cell of an aligned table re-pads that cell when you leave it, and widens that one column when the new text no longer fits (a host can turn the widening off); table commands change only the rows or column they act on, in the table's own style; indenting a list item or pressing Enter in a numbered list renumbers the affected items; Enter in a list item drops trailing spaces before the cursor; a file with mixed line endings gets uniform ones once you edit it; typing on a lone blank line between two blocks adds a line break after that line, so the block below stays separate.
 
 The claim is about the file, so it holds when your host reads and writes the file with
 `openMarkdownFile` and `saveMarkdownFile`. The editor keeps the document as a string in `\n` with
@@ -2092,8 +2092,10 @@ colons kept. Changing `10` to `1000000` in this table:
 +| Team    | 1000000 |      $29 |
 ```
 
-Changing it to `12` changes the `Team` line only. Clicking into a cell and leaving without a
-change writes nothing. Table commands (insert, delete or move a row or column, toggle a column's
+Changing it to `12` changes the `Team` line only. A host that shows edits as a line diff can
+turn the widening off with `tables: { widenColumns: false }`: then `1000000` changes the `Team`
+line only (`| Team    | 1000000 |      $29 |`), and that row's pipes no longer line up with the
+others. Clicking into a cell and leaving without a change writes nothing. Table commands (insert, delete or move a row or column, toggle a column's
 alignment) change the rows or the column they act on, in the table's own style. Format table is
 the one command that re-aligns a whole table. Nothing else in the file moves.
 
@@ -2165,7 +2167,7 @@ classified by reading the diff:
 
 | Editor | Open → save, no edit | Change one word → save | Then edit one table cell |
 | --- | --- | --- | --- |
-| **OpenMarkdown** | byte-identical; 0 of 22 features changed | only the word changed | the whole table re-aligned (4 lines); alignment colons and `\|` kept |
+| **OpenMarkdown** | byte-identical; 0 of 22 features changed | only the word changed | the whole table re-aligned (4 lines; 0.1.3, see the caveats); alignment colons and `\|` kept |
 | **Atomic Editor** | byte-identical; 0 of 22 | only the word changed | 2 lines changed; the delimiter row became `\| --- \| --- \| --- \|`, so column alignment is lost |
 | Milkdown Crepe | 13 of 22 changed (2 lost, 11 rewritten); 30 diff lines | the same 30 lines plus the word | only the cell changed, in its already-rewritten table |
 | MDXEditor | refused the file: a reference link stopped its parser, and the edit never reached its export | edit lost | n/a |
@@ -2231,8 +2233,11 @@ reports a parse error on the reference link and renders nothing after it.
 
 - **Atomic Editor ties with us.** It is also built on CodeMirror and edits the text itself. The
   split here is editing the text against editing a tree, not us against everyone.
-- **Table edits:** editing one cell in OpenMarkdown re-aligns that whole table (4 lines in this
-  file). Atomic changes 2 lines there, but drops the column alignment.
+- **Table edits:** in this run (0.1.3), editing one cell in OpenMarkdown re-aligned that whole
+  table (4 lines in this file). Atomic changes 2 lines there, but drops the column alignment.
+  Since 0.2.0 a cell edit whose new text fits its column, like this one, changes only that cell's
+  line. One that no longer fits widens its column in every row, unless the host turns that off
+  (`tables: { widenColumns: false }`); see [Fidelity](https://openmarkdown.dev/editor/docs/fidelity/).
 - **The test file is ours.** It uses valid but less common syntax on purpose: setext headings, `+`
   lists, reference links. A file written in one canonical style (ATX headings, `-` lists, `**`,
   padded tables) loses much less in a tree editor. A fair summary is "tree editors normalize your
@@ -2254,7 +2259,8 @@ reports a parse error on the reference link and renders nothing after it.
 
 - **The tie with Atomic Editor** on open → save and on a prose edit. Do not read these results as
   "the one editor that keeps your file".
-- **Table edits** rewrite more bytes than Atomic's (4 lines against 2), by design.
+- **Table edits** rewrote more bytes than Atomic's in this run (4 lines against 2), as 0.1.3
+  re-aligned the whole table. Today the same edit changes only its own line.
 - **`\|` inside inline code in a table** displays as `a\|b` in OpenMarkdown. GFM reads that cell as
   `a|b`, and Milkdown, MDXEditor and Toast UI display it that way. The bytes are kept, but the
   display is wrong.
@@ -3306,6 +3312,25 @@ Where the caret starts (UTF-16 offsets into `doc`). Default: the start of the do
 #### head?
 
 > `optional` **head?**: `number`
+
+***
+
+### tables?
+
+> `optional` **tables?**: `object`
+
+How editing a table cell may write the table's source. `widenColumns`:
+in a table whose pipes line up, when you leave a cell whose new text no
+longer fits its column, that column is widened in every row so the pipes
+still line up (default `true`). With `false` no column is widened: the
+edited cell gets just the table's own margin each side and no other line
+changes — for a host that shows the user's edit as a line diff. Either
+way, untouched cells, compact tables and the table commands (insert row,
+Format table…) are unchanged.
+
+#### widenColumns?
+
+> `optional` **widenColumns?**: `boolean`
 
 # MarkdownEditor
 

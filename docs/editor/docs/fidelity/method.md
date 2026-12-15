@@ -43,7 +43,7 @@ classified by reading the diff:
 
 | Editor | Open → save, no edit | Change one word → save | Then edit one table cell |
 | --- | --- | --- | --- |
-| **OpenMarkdown** | byte-identical; 0 of 22 features changed | only the word changed | the whole table re-aligned (4 lines); alignment colons and `\|` kept |
+| **OpenMarkdown** | byte-identical; 0 of 22 features changed | only the word changed | the whole table re-aligned (4 lines; 0.1.3, see the caveats); alignment colons and `\|` kept |
 | **Atomic Editor** | byte-identical; 0 of 22 | only the word changed | 2 lines changed; the delimiter row became `\| --- \| --- \| --- \|`, so column alignment is lost |
 | Milkdown Crepe | 13 of 22 changed (2 lost, 11 rewritten); 30 diff lines | the same 30 lines plus the word | only the cell changed, in its already-rewritten table |
 | MDXEditor | refused the file: a reference link stopped its parser, and the edit never reached its export | edit lost | n/a |
@@ -109,8 +109,11 @@ reports a parse error on the reference link and renders nothing after it.
 
 - **Atomic Editor ties with us.** It is also built on CodeMirror and edits the text itself. The
   split here is editing the text against editing a tree, not us against everyone.
-- **Table edits:** editing one cell in OpenMarkdown re-aligns that whole table (4 lines in this
-  file). Atomic changes 2 lines there, but drops the column alignment.
+- **Table edits:** in this run (0.1.3), editing one cell in OpenMarkdown re-aligned that whole
+  table (4 lines in this file). Atomic changes 2 lines there, but drops the column alignment.
+  Since 0.2.0 a cell edit whose new text fits its column, like this one, changes only that cell's
+  line. One that no longer fits widens its column in every row, unless the host turns that off
+  (`tables: { widenColumns: false }`); see [Fidelity](/editor/docs/fidelity/).
 - **The test file is ours.** It uses valid but less common syntax on purpose: setext headings, `+`
   lists, reference links. A file written in one canonical style (ATX headings, `-` lists, `**`,
   padded tables) loses much less in a tree editor. A fair summary is "tree editors normalize your
@@ -132,7 +135,8 @@ reports a parse error on the reference link and renders nothing after it.
 
 - **The tie with Atomic Editor** on open → save and on a prose edit. Do not read these results as
   "the one editor that keeps your file".
-- **Table edits** rewrite more bytes than Atomic's (4 lines against 2), by design.
+- **Table edits** rewrote more bytes than Atomic's in this run (4 lines against 2), as 0.1.3
+  re-aligned the whole table. Today the same edit changes only its own line.
 - **`\|` inside inline code in a table** displays as `a\|b` in OpenMarkdown. GFM reads that cell as
   `a|b`, and Milkdown, MDXEditor and Toast UI display it that way. The bytes are kept, but the
   display is wrong.

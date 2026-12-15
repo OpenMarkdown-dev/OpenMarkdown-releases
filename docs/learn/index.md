@@ -7,6 +7,12 @@
 
 Articles on Markdown files and the editors that open them.
 
+### [A free Markdown editor for Windows](https://openmarkdown.dev/learn/free-markdown-editor-windows)
+
+A free Markdown editor for Windows 10 and 11 with live preview, tables, math, diagrams and pasted images, in plain .md files. What you get, what you don't, and how it compares.
+
+December 15, 2026
+
 ### [Stop Claude Code from sending half your prompt: 5 ways to write long prompts](https://openmarkdown.dev/learn/long-prompts-in-claude-code)
 
 Enter sends your prompt in Claude Code. Five ways to write a long one — new lines, pastes, @file, skills and Ctrl+G — and how to make Ctrl+G open a full Markdown editor.

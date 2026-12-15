@@ -168,3 +168,22 @@ Where the caret starts (UTF-16 offsets into `doc`). Default: the start of the do
 #### head?
 
 > `optional` **head?**: `number`
+
+***
+
+### tables?
+
+> `optional` **tables?**: `object`
+
+How editing a table cell may write the table's source. `widenColumns`:
+in a table whose pipes line up, when you leave a cell whose new text no
+longer fits its column, that column is widened in every row so the pipes
+still line up (default `true`). With `false` no column is widened: the
+edited cell gets just the table's own margin each side and no other line
+changes — for a host that shows the user's edit as a line diff. Either
+way, untouched cells, compact tables and the table commands (insert row,
+Format table…) are unchanged.
+
+#### widenColumns?
+
+> `optional` **widenColumns?**: `boolean`

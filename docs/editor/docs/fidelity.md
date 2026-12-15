@@ -14,7 +14,7 @@ wrote it.
 
 This is the whole claim. Every sentence is backed by a test:
 
-> OpenMarkdown edits your Markdown source text directly; it never rebuilds the file from a document tree. Open and save without editing, and the file is byte-for-byte what it was: line endings (LF / CRLF), BOM, final newline, whitespace, tabs, escapes and Unicode spelling untouched. When you edit, only what you touched changes, with a few exceptions, each pinned by a test: editing a cell of an aligned table re-pads that cell when you leave it, and widens that one column when the new text no longer fits; table commands change only the rows or column they act on, in the table's own style; indenting a list item or pressing Enter in a numbered list renumbers the affected items; Enter in a list item drops trailing spaces before the cursor; a file with mixed line endings gets uniform ones once you edit it; typing on a lone blank line between two blocks adds a line break after that line, so the block below stays separate.
+> OpenMarkdown edits your Markdown source text directly; it never rebuilds the file from a document tree. Open and save without editing, and the file is byte-for-byte what it was: line endings (LF / CRLF), BOM, final newline, whitespace, tabs, escapes and Unicode spelling untouched. When you edit, only what you touched changes, with a few exceptions, each pinned by a test: editing a cell of an aligned table re-pads that cell when you leave it, and widens that one column when the new text no longer fits (a host can turn the widening off); table commands change only the rows or column they act on, in the table's own style; indenting a list item or pressing Enter in a numbered list renumbers the affected items; Enter in a list item drops trailing spaces before the cursor; a file with mixed line endings gets uniform ones once you edit it; typing on a lone blank line between two blocks adds a line break after that line, so the block below stays separate.
 
 The claim is about the file, so it holds when your host reads and writes the file with
 `openMarkdownFile` and `saveMarkdownFile`. The editor keeps the document as a string in `\n` with
@@ -89,8 +89,10 @@ colons kept. Changing `10` to `1000000` in this table:
 +| Team    | 1000000 |      $29 |
 ```
 
-Changing it to `12` changes the `Team` line only. Clicking into a cell and leaving without a
-change writes nothing. Table commands (insert, delete or move a row or column, toggle a column's
+Changing it to `12` changes the `Team` line only. A host that shows edits as a line diff can
+turn the widening off with `tables: { widenColumns: false }`: then `1000000` changes the `Team`
+line only (`| Team    | 1000000 |      $29 |`), and that row's pipes no longer line up with the
+others. Clicking into a cell and leaving without a change writes nothing. Table commands (insert, delete or move a row or column, toggle a column's
 alignment) change the rows or the column they act on, in the table's own style. Format table is
 the one command that re-aligns a whole table. Nothing else in the file moves.
 
