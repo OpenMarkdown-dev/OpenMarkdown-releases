@@ -2,6 +2,13 @@
 
 What changed in each release, newest first. Download the latest from the [home page](/#download).
 
+## 0.16.5
+
+Note windows: give any note its own window
+- Drag a tab out, or right-click › Move to new window; drag its name back to return
+- Windows remember their size and place; Window › Reset to Default Size puts one back
+- Help › Send feedback
+
 ## 0.16.4
 
 Intercom 2.0: fewer tokens, true status, and a Stop button
