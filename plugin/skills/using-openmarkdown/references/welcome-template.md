@@ -16,10 +16,10 @@ source again.
 | Type | You get | Or press |
 | --- | --- | --- |
 | `#` to `######` | a heading, six levels | |
-| `**bold**` | **bold** | `⌘B` |
-| `*italic*` | *italic* | `⌘I` |
-| \`code\` | `code` | `⌘E` |
-| `[text](url)` | a link — ⌘-click to open | `⌘K` |
+| `**bold**` | **bold** | `{key:mod+b}` |
+| `*italic*` | *italic* | `{key:mod+i}` |
+| \`code\` | `code` | `{key:mod+e}` |
+| `[text](url)` | a link — {key:mod}-click to open | `{key:mod+k}` |
 | `[[` | a link to another note — pick from your files | |
 | `- ` or `1. ` | a list | |
 | `- [ ] ` | a checkbox | |
@@ -54,7 +54,7 @@ Code highlights itself; the copy button is in the corner.
 **Images:** drag or paste one in — it's saved next to this file. Right-click it
 → **View beside** to see it at full size.
 
-Need any of these without remembering the syntax? `⌘⇧P`, then type "callout"
+Need any of these without remembering the syntax? `{key:mod+shift+p}`, then type "callout"
 or "table".
 
 That's the whole idea: **you edit the file, the file is the truth, the app just
@@ -65,34 +65,34 @@ shows it.**
 One box for everything. It opens on your **files**; with the box empty, `→` / `←`
 switch to `@` **headings** in this note and `>` **commands**.
 
-![The ⌘P palette](attachments/command-palette.png)
+![The {key:mod+p} palette](attachments/command-palette.png)
 
 ## 3. Shortcuts
 
 | | |
 | --- | --- |
-| `⌘P` · `⌘⇧P` | find a file · run a command |
-| `⌘/` | every shortcut |
-| `⌘S` · `⌘F` | save · find |
-| `⌘T` · `⌘W` · `⌘⇧T` | new tab · close tab · bring the last one back |
-| `⌘1`–`⌘9` | jump to a tab |
-| `⌥↑` / `⌥↓` | move a line |
-| `⌘=` · `⌘-` · `⌘0` | bigger · smaller · reset text |
+| `{key:mod+p}` · `{key:mod+shift+p}` | find a file · run a command |
+| `{key:mod+/}` | every shortcut |
+| `{key:mod+s}` · `{key:mod+f}` | save · find |
+| `{key:mod+t}` · `{key:mod+w}` · `{key:mod+shift+t}` | new tab · close tab · bring the last one back |
+| `{key:mod+1}`–`{key:mod+9}` | jump to a tab |
+| `{key:alt+arrowup}` / `{key:alt+arrowdown}` | move a line |
+| `{key:mod+=}` · `{key:mod+-}` · `{key:mod+0}` | bigger · smaller · reset text |
 
 ## 4. Your window
 
 ![The OpenMarkdown window](attachments/window.png)
 
 1. **Left side** — your **Homes**, the **Files** in the current one, and this
-   note's **Outline**. `⌘\` hides it all.
+   note's **Outline**. `{key:mod+\}` hides it all.
 2. **Tabs** — one per open note.
 3. **Top right** — command palette, view mode (live / source / reading),
    settings, keep-on-top, then the three right-side cards:
-   **agent sidebar** (`⌘⇧A`), **viewer** for images, **terminal** (`` ⌃` ``).
+   **agent sidebar** (`{key:mod+shift+a}`), **viewer** for images, **terminal** (`` {key:ctrl+`} ``).
 
-**A home is a folder.** `⌘⇧O` opens one; a file you open from outside brings its
+**A home is a folder.** `{key:mod+shift+o}` opens one; a file you open from outside brings its
 folder (or its git repo) along. Click a home to switch — each keeps its own tabs.
-`×` takes one off the list (your files stay put); `⌘⇧T` brings it back.
+`×` takes one off the list (your files stay put); `{key:mod+shift+t}` brings it back.
 
 ---
 
@@ -113,7 +113,7 @@ folder (or its git repo) along. Click a home to switch — each keeps its own ta
 ## Connect your agent
 *About two minutes. Do it once.*
 
-**Step 1 — start it here.** Press `⌘⇧A` to open the **agent sidebar**. It lists
+**Step 1 — start it here.** Press `{key:mod+shift+a}` to open the **agent sidebar**. It lists
 every coding agent installed on this Mac; click one. It starts in OpenMarkdown's
 own terminal, in the current home's folder, and connects itself. If its
 OpenMarkdown plugin is missing, the row says so and installs it when you click —
@@ -140,7 +140,7 @@ the app's version and what you have open.
 ## Two ways to work together
 
 **Ask it** *(you send, it answers)* — paste a prompt into the **agent sidebar**
-(`⌘⇧A`) and press send — or into your agent's own window, if it runs elsewhere. It
+(`{key:mod+shift+a}`) and press send — or into your agent's own window, if it runs elsewhere. It
 edits *this* file and you watch the change land. Most sections below work this
 way — each has a prompt to copy.
 
@@ -154,7 +154,7 @@ box. The last section tries this.
 ## Ask it: talk in the sidebar
 *Shows: the agent sidebar — a conversation that never leaves this window.*
 
-Put your cursor in this section, open the sidebar (`⌘⇧A`), start an agent there
+Put your cursor in this section, open the sidebar (`{key:mod+shift+a}`), start an agent there
 if none is running, and send:
 
 ```
@@ -240,7 +240,7 @@ Co-edit this file and pick up any @agent tasks I leave in it.
 (On Claude Code, `/openmarkdown:co-edit` does this in one step.)
 
 Now drop a task right into the file and save — it does the work and ticks the box.
-Uncomment this (or write your own with `⌘⇧P` → *Insert @agent task*):
+Uncomment this (or write your own with `{key:mod+shift+p}` → *Insert @agent task*):
 
 <!-- - [ ] @agent add a simple footer with a copyright line to the code block above -->
 
@@ -250,8 +250,8 @@ Uncomment this (or write your own with `⌘⇧P` → *Insert @agent task*):
 *Shows: `$VISUAL` / `$EDITOR` hand-off.*
 
 In **Settings**, enable the **`$VISUAL` editor**. Then in your terminal (or Claude
-Code) hit `⌃G` to compose your prompt here instead of the cramped input line —
-`⌘↩` when you're done. Go back and forth as many times as you like.
+Code) hit `{key:ctrl+g}` to compose your prompt here instead of the cramped input line —
+`{key:mod+enter}` when you're done. Go back and forth as many times as you like.
 
 ---
 
@@ -260,7 +260,7 @@ Code) hit `⌃G` to compose your prompt here instead of the cramped input line �
 
 Reopen it whenever you want, three ways:
 
-- **Command palette** (`⌘P`) → **Open Welcome guide**
+- **Command palette** (`{key:mod+p}`) → **Open Welcome guide**
 - **Settings** → **Open Welcome guide**
 - Or open the file directly: **`~/OpenMarkdown/Welcome.md`**
 
