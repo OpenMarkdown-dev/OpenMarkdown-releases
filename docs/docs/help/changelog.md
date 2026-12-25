@@ -4,12 +4,16 @@ What changed in each release, newest first. Download the latest from the [home p
 
 ## 0.16.5
 
+*(Screenshot: Note windows: give any note its own window)*
+
 Note windows: give any note its own window
 - Drag a tab out, or right-click › Move to new window; drag its name back to return
 - Windows remember their size and place; Window › Reset to Default Size puts one back
 - Help › Send feedback
 
 ## 0.16.4
+
+*(Screenshot: Intercom 2.0: fewer tokens, true status, and a Stop button)*
 
 Intercom 2.0: fewer tokens, true status, and a Stop button
 - No more listening loop: the app hands your message to the agent when it's free
@@ -18,6 +22,8 @@ Intercom 2.0: fewer tokens, true status, and a Stop button
 - Back and forward arrows at the top left; line numbers in source mode
 
 ## 0.16.3
+
+*(Screenshot: New UI: Fewer lines. More room to write.)*
 
 New UI: Fewer lines. More room to write.
 - Hover Homes to jump between folders
@@ -33,6 +39,8 @@ Meet the new OpenMarkdown MCP, for better co-editing
 - Agent tools renamed: read_note, edit_note, create_note, run_app_command
 
 ## 0.16.1
+
+*(Screenshot: Widen your text view)*
 
 Widen your text view
 - Text width: Standard or Wide, in Settings or from the command palette
@@ -55,6 +63,8 @@ The window comes to the desktop you're on
 - Tables now show strikethrough and math inside cells
 
 ## 0.15.5
+
+*(Screenshot: Images open beside your document + a new Welcome guide)*
 
 Images open beside your document + a new Welcome guide
 - Images open in a viewer next to the document

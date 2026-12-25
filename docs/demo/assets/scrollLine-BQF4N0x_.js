@@ -1,0 +1,1 @@
+import{c as e}from"./utils-DCADjnpI.js";const r="after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border";function a(t){return e("relative",t&&r)}function o(){return e("relative",r)}function s(t){return t?{"data-scrolled":""}:{}}export{a,o as r,s};

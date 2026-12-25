@@ -12,7 +12,7 @@ Agents that write to the file directly (not through the tools) work too: OpenMar
 
 ## Watching for your edits
 
-Ask your agent to watch a note (in Claude Code: `/openmarkdown:co-edit notes.md`). It then waits for the file to change, reads what you did, acts, and waits again. While it watches, the note's tab shows it, in orange.
+Ask your agent to watch a note: in Claude Code, run `/openmarkdown:co-edit notes.md` and ask it to watch. It then waits for the file to change, reads what you did, acts, and waits again, until you tell it to stop. Without that ask, `/openmarkdown:co-edit` opens the note, makes the edits and handles your `@agent` lines, then stops. While it watches, the note's tab shows it, in orange.
 
 A pattern that works well: leave instructions in the note itself.
 
@@ -25,7 +25,7 @@ Tick a box or write an `@agent` line; once you stop typing, the watching agent p
 
 ## Seeing what it did
 
-When the agent finishes a batch of edits to the note you have open, a small sign lists the sections it touched, with a jump to each. The section it is working in glows briefly as it writes.
+A section glows from the moment the agent reads it until its write lands, so you can see where it is working. One pass can touch several places. When it finishes, a small sign on the note you have open says **Agent finished N section(s)**; **Jump** takes you to each of them in turn.
 
 ## Undoing it
 
