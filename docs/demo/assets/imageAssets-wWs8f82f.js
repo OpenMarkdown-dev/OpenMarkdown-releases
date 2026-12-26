@@ -1,0 +1,1 @@
+import{e as l}from"./index-DMU66YgH.js";const r=500,e=new Map;function s(t){const n=l(t);return e.delete(n),e.set(n,t),e.size>r&&e.delete(e.keys().next().value),n}function a(t){return e.get(t)??null}export{s as a,a as l};

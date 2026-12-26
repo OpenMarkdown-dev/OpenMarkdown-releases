@@ -1,0 +1,2 @@
+import{B as e}from"./switches-DNFNn77E.js";function a(t){return t.filter(n=>typeof n=="string"&&n.trim()!=="").join(" · ")}function c(t){const n=t.split(`
+`).find(r=>r.trim()!=="")??"",i=e(n);return(i?.kind==="atx"?i.text:n).replace(/^\s{0,3}(?:>\s?|[-*+]\s+|\d+[.)]\s+)/,"").replace(/[*_`~]+/g,"").replace(/\s+/g," ").trim()}function l(t){return t&&t.width>0&&t.height>0?`${t.width} × ${t.height}`:null}export{c as f,a as j,l as p};

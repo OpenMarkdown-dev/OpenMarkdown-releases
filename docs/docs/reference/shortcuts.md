@@ -40,6 +40,7 @@ Inside the sidebar terminal, <kbd>⌃</kbd> combinations go to the terminal, exc
 
 | Action | macOS | Windows and Linux |
 | --- | --- | --- |
+| View: Toggle right sidebar | <kbd>⌥⌘\</kbd> | <kbd>Ctrl+Alt+\</kbd> |
 | View: Toggle left panel | <kbd>⌘\</kbd> | <kbd>Ctrl+\</kbd> |
 | Terminal: Toggle panel | <kbd>⌃`</kbd> | <kbd>Ctrl+`</kbd> |
 | Window: Keep window on top | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |

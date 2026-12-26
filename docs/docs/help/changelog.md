@@ -2,6 +2,14 @@
 
 What changed in each release, newest first. Download the latest from the [home page](/#download).
 
+## 0.16.6
+
+*(Screenshot: Introducing the new right sidebar)*
+
+Introducing the new right sidebar
+- A folded card still shows what it's doing
+- Fixed cases where typing with a Chinese input method dropped or jumped text
+
 ## 0.16.5
 
 *(Screenshot: Note windows: give any note its own window)*
