@@ -2,7 +2,7 @@
 
 ## Light and dark
 
-**Settings → Appearance → Appearance**: Follow system, Light or Dark. Follow system switches with your OS, as it happens. You can also run **Theme: light** or **Theme: dark** from the command palette.
+**Settings → General → Theme**: Follow system, Light or Dark. Follow system switches with your OS, as it happens. You can also run **Theme: light** or **Theme: dark** from the command palette.
 
 ## Zoom
 
@@ -10,7 +10,7 @@
 
 ## Interface language
 
-**Settings → Appearance → Language**: Follow system, English, Chinese or Japanese. A new language takes effect when the app restarts: press **Relaunch** in the panel (your notes are saved first), or it applies next time you open the app.
+**Settings → General → Language**: Follow system, English, Chinese, Japanese or Korean. A new language takes effect when the app restarts: press **Relaunch to apply** next to it (your notes are saved first), or it applies next time you open the app.
 
 The language setting changes the app's menus and messages. Your notes can be in any language.
 

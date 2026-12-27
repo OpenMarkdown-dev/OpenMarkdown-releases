@@ -151,7 +151,9 @@ turn remote images off entirely:</p>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="pasting-and-dropping-saveattachment">Pasting and dropping: <code dir="auto">saveAttachment</code></h2><a class="sl-anchor-link" href="#pasting-and-dropping-saveattachment"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Pasting and dropping: saveAttachment”</span></a></div>
 <p>When the user pastes or drops an image, the editor calls
-<code dir="auto">saveAttachment(docPath, bytes, hint)</code> with the image bytes and a file-name hint. Store the bytes
+<code dir="auto">saveAttachment(docPath, bytes, hint)</code> with the image bytes and a hint: a dropped file's name
+(<code dir="auto">photo.jpg</code>), or a pasted image's MIME type (<code dir="auto">image/png</code>; a clipboard's file name says nothing
+about the picture), or <code dir="auto">null</code>. Store the bytes
 and resolve the document-relative path to link; the editor inserts an image link to that path
 where the image was pasted or dropped, with the caret in its alt text.
 Resolve <code dir="auto">null</code> when the save failed; the editor inserts nothing (report the failure yourself).</p>

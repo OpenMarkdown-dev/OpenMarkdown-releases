@@ -1,0 +1,1 @@
+import{d as t}from"./index-CKwdNvNz.js";const r=t(e=>({open:!1,initialQuery:"",mode:"default",openPalette:o=>e({open:!0,initialQuery:o,mode:"default"}),openWorkspaces:()=>e({open:!0,initialQuery:"",mode:"workspace"}),closePalette:()=>e({open:!1})}));export{r as usePaletteStore};

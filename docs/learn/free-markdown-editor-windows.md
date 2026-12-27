@@ -19,7 +19,7 @@ OpenMarkdown is a free Markdown editor for Windows 10 and 11 (x64). It needs no 
   - Mermaid diagrams
 - **Images that travel with the note.** Drag or paste an image and OpenMarkdown saves it to an `attachments/` folder inside the note's own folder, then inserts a relative link such as `attachments/screenshot.png`. It never overwrites a file that is already there. Move the folder and the images still show, on GitHub too.
 - **Tabs, find, and an outline** of the headings in the note.
-- **Spellcheck**, using Windows' own spellchecker. It's off until you turn it on in **Settings → General → Check spelling** (in the Appearance section), and it skips paragraphs that are mostly Chinese, Japanese or Korean.
+- **Spellcheck**, using Windows' own spellchecker. It's off until you turn it on in **Settings → General → Check spelling** (in the Writing section), and it skips paragraphs that are mostly Chinese, Japanese or Korean.
 - **Double-click a `.md` to open it.** The installer registers OpenMarkdown for `.md` files. The first time, Windows asks which app to use. OpenMarkdown is at the top of the list: pick it and choose **Always**.
 - **Updates in the background.** A new version downloads quietly and installs only when you say restart.
 

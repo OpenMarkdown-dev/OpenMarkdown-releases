@@ -1,6 +1,6 @@
 # Keyboard shortcuts
 
-The same list as the in-app cheat sheet (press <kbd>⌘/</kbd>). On Windows and Linux, <kbd>⌘</kbd> is <kbd>Ctrl</kbd>; both are shown. A dash means macOS only.
+The same list as Settings › Shortcuts in the app (press <kbd>⌘/</kbd> to open it). On Windows and Linux, <kbd>⌘</kbd> is <kbd>Ctrl</kbd>; both are shown. A dash means macOS only.
 
 Inside the sidebar terminal, <kbd>⌃</kbd> combinations go to the terminal, except <kbd>⌃`</kbd>, which stays with the app.
 

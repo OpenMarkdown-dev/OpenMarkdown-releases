@@ -39,7 +39,9 @@ const state = createEditorState({
 ## Pasting and dropping: `saveAttachment`
 
 When the user pastes or drops an image, the editor calls
-`saveAttachment(docPath, bytes, hint)` with the image bytes and a file-name hint. Store the bytes
+`saveAttachment(docPath, bytes, hint)` with the image bytes and a hint: a dropped file's name
+(`photo.jpg`), or a pasted image's MIME type (`image/png`; a clipboard's file name says nothing
+about the picture), or `null`. Store the bytes
 and resolve the document-relative path to link; the editor inserts an image link to that path
 where the image was pasted or dropped, with the caret in its alt text.
 Resolve `null` when the save failed; the editor inserts nothing (report the failure yourself).

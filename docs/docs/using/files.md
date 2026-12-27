@@ -24,7 +24,7 @@ Folders you opened and git repositories stay in the list until you remove them. 
 
 ## The scratch folder
 
-New notes that don't belong anywhere yet go to the scratch folder, `~/OpenMarkdown` unless you choose another in **Settings → Files → Scratch folder**. It is the default Home.
+New notes that don't belong anywhere yet go to the scratch folder, `~/OpenMarkdown` unless you choose another in **Settings → General → Scratch folder**. It is the default Home.
 
 - <kbd>⌘T</kbd> starts a new note there, named with today's date (`2026-10-26.md`).
 - **Open daily note** in the command palette opens today's note, or creates it.

@@ -1,6 +1,6 @@
 # CLI
 
-`openmd` is OpenMarkdown's command-line tool. Turn it on in the app under **Settings → System integration → Install the command-line tool**. This page is generated from the same text `openmd --help` prints.
+`openmd` is OpenMarkdown's command-line tool. Turn it on in the app under **Settings → System integration → Command-line tool (openmd)**. This page is generated from the same text `openmd --help` prints.
 
 ## Commands
 

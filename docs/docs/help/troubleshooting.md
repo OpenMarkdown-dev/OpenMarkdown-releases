@@ -34,4 +34,4 @@ A section write is refused (`CONFLICT`) when you changed that section after the 
 
 ## Still stuck
 
-[Send feedback](/feedback) from the site, or **Settings → Help & about → Send feedback** in the app. Include your version (`openmd --version`).
+[Send feedback](/feedback) from the site, or **Settings → About & updates → Send feedback** in the app. Include your version (`openmd --version`).

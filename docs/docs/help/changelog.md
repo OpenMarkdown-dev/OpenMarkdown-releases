@@ -2,6 +2,16 @@
 
 What changed in each release, newest first. Download the latest from the [home page](/#download).
 
+## 0.16.7
+
+*(Screenshot: Drag Homes and panels into your favorite order)*
+
+Drag Homes and panels into your favorite order
+- Export saves straight to a file, with a new look and PDF bookmarks
+- Settings adds Images, Shortcuts and About & updates pages
+- Note windows open with their text, under a quieter top row
+- Right-click menus now have icons and shortcuts
+
 ## 0.16.6
 
 *(Screenshot: Introducing the new right sidebar)*
