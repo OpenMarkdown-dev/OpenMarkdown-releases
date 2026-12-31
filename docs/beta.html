@@ -3,35 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenMarkdown beta</title>
-  <meta name="description" content="The OpenMarkdown beta for invited testers: the macOS app with OpenMarkdown Anywhere included, and how to get started.">
-  <!-- Unlisted (change beta-channel; site-src/pages.json `"unlisted": true`):
-       noindex, no sitemap row, no twin, and no other page links here — the
-       invite email is the only way in. The gate is check-site-corpus.mjs. -->
+  <title>The beta has ended — OpenMarkdown</title>
+  <meta name="description" content="The OpenMarkdown beta has ended: Anywhere is in the regular app, version 0.17.0 and later.">
+  <!-- The beta ended with 0.17.0 (L8; spec landing-page 「/beta 在 beta 结束后指回常规下载」).
+       Still unlisted (site-src/pages.json `"unlisted": true`): noindex, no
+       sitemap row, no twin, no page links here. Old invite emails and the WorkOS
+       sign-in landing still arrive, so the URL stays and sends them on to the
+       normal download; without JS the refresh does it and the link is there. -->
   <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://openmarkdown.dev/beta">
+  <link rel="canonical" href="https://openmarkdown.dev/#download">
   <meta name="theme-color" content="#17171A">
-
+  <script>location.replace('/#download');</script>
+  <meta http-equiv="refresh" content="0; url=/#download">
   <link rel="icon" type="image/svg+xml" href="assets/06-appicon-ink.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-
-  <link rel="preload" href="assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
-  <style>
-    .beta-dl { margin-top: 1.6rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .beta-note { font-size: 0.9rem; color: var(--signal); }
-    .beta-wait { max-width: 44rem; text-wrap: pretty; }
-    .guide-hero .lede + .lede { margin-top: 0.8rem; }
-    .beta-steps { margin: 0.9rem 0 0 1.4rem; max-width: 44rem; display: grid; gap: 0.5rem; }
-    .beta-steps li { padding-left: 0.3rem; text-wrap: pretty; }
-    /* The download switch (data-beta-build on <main>): exactly one state shows. */
-    main[data-beta-build="pending"] .beta-ready,
-    main[data-beta-build="published"] .beta-pending { display: none; }
-  </style>
+
+  <!-- BEGIN site-analytics (generated — do not edit) -->
+  <!-- Analytics loader: cookieless, no PII, production host only; known test paths
+       are not counted. Defined once in site-chrome/analytics.html (spec:
+       landing-page-analytics); this page's own events are in its own script. -->
+  <script>
+  (function () {
+    'use strict';
+    if (location.hostname !== 'openmarkdown.dev') return;
+    var TEST_PATHS = ['/agent-smoke-test'];
+    window.goatcounter = window.goatcounter || {};
+    window.goatcounter.path = function (p) {
+      return TEST_PATHS.indexOf(p) !== -1 ? null : p;
+    };
+    var ENDPOINT = 'https://openmarkdown.goatcounter.com/count';
+    var s = document.createElement('script');
+    s.async = true;
+    s.setAttribute('data-goatcounter', ENDPOINT);
+    s.src = 'https://gc.zgo.at/count.js';
+    document.head.appendChild(s);
+  })();
+  </script>
+  <!-- END site-analytics -->
 </head>
 <body>
 
@@ -82,103 +91,11 @@
   </script>
   <!-- END site-nav -->
 
-  <!-- data-beta-build is the page's one download switch (scripts/lib/releaseTrack.mjs
-       betaPageState / publishBetaPage): "pending" until the first beta is
-       published — the rolling DMG does not exist yet, so the link would 404 —
-       then "published", flipped by scripts/release.sh --beta (release-track.mjs
-       page-publish). The CSS above shows exactly one of the two blocks. This page
-       is also where AuthKit sends an invited tester after signing in on the web
-       (the default AuthKit app's redirect URI); a redirect is not a page link,
-       so the unlisted gate does not see it. -->
-  <main class="wrap" data-beta-build="published">
-
+  <main class="wrap">
     <header class="guide-hero">
-      <h1>You’re in the OpenMarkdown beta.</h1>
-      <div class="beta-dl beta-ready">
-        <!-- The newest beta, always: the rolling `beta` pre-release's stable-name
-             DMG (scripts/lib/releaseTrack.mjs betaDmgUrl). -->
-        <a class="btn" id="betaDownload" href="https://github.com/OpenMarkdown-dev/OpenMarkdown-releases/releases/download/beta/OpenMarkdown-beta.dmg">Download the beta for macOS</a>
-        <span class="beta-note">macOS · Apple silicon and Intel · signed and notarized</span>
-      </div>
-      <div class="beta-dl beta-pending">
-        <p class="beta-wait"><b>The beta build is on its way.</b> We’ll email you as soon as it’s ready to download.</p>
-      </div>
+      <h1>The beta has ended</h1>
+      <p class="lede">OpenMarkdown Anywhere is in the regular app now, version 0.17.0 and later. A beta install updates itself to it; there is nothing to do. <a href="/#download">Download OpenMarkdown</a></p>
     </header>
-
-    <section class="guide-sec" id="start">
-      <h2>Getting started</h2>
-      <ol class="beta-steps">
-        <li><span class="beta-pending">When the beta is ready, download it</span><span class="beta-ready">Download the beta</span>, open the disk image and drag OpenMarkdown into Applications. It replaces the OpenMarkdown you have now.</li>
-        <li>Open OpenMarkdown, go to <b>Settings → Anywhere</b> and choose <b>Sign in</b>. The app opens a sign-in page in your browser: use the email address your invite went to. Signing in on this website doesn’t sign the app in.</li>
-        <li>Choose the folder to sync. The free plan syncs one folder of about 100 notes and keeps 7 days of history.</li>
-        <li>Connect your AI: see <a href="#connect-ai">Connecting your AI</a> below.</li>
-      </ol>
-    </section>
-
-    <section class="guide-sec" id="connect-ai">
-      <h2>Connecting your AI</h2>
-      <p><b>OpenMarkdown MCP</b> lets an AI find, read and edit your notes. It comes in two versions, and we suggest adding both for the best experience.</p>
-      <div class="tbl-scroll">
-        <table class="doc">
-          <thead><tr><th></th><th>OpenMarkdown</th><th>OpenMarkdown Cloud</th></tr></thead>
-          <tbody>
-            <tr><td>Runs</td><td>On your Mac</td><td>Online</td></tr>
-            <tr><td>Use it</td><td>At your Mac</td><td>On your phone or another computer</td></tr>
-            <tr><td>Works in</td><td><ul style="margin: 0; padding-left: 1.1rem"><li>Claude for Mac</li><li>ChatGPT for Mac</li><li>Claude Code</li></ul></td><td><ul style="margin: 0; padding-left: 1.1rem"><li>Claude on the web</li><li>The Claude phone app</li><li>ChatGPT on the web</li></ul></td></tr>
-            <tr><td>Reaches</td><td>Every note on this Mac, including the one open on your screen</td><td>Your synced folder</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3 style="margin-top: 2rem">Add OpenMarkdown (on your Mac)</h3>
-      <ol class="beta-steps">
-        <li>In OpenMarkdown, open <b>Settings</b> (⌘,) → <b>AI</b>.</li>
-        <li>Choose <b>Connect</b> next to Claude or ChatGPT, and follow what it asks.</li>
-      </ol>
-      <p>Claude Code: start it from the agent sidebar and the OpenMarkdown plugin installs itself. In your own terminal, run <code>claude plugin marketplace add OpenMarkdown-dev/OpenMarkdown-releases</code> and then <code>claude plugin install openmarkdown@openmarkdown</code>.</p>
-      <h3 style="margin-top: 2rem">Add OpenMarkdown Cloud (online)</h3>
-      <ol class="beta-steps">
-        <li>On claude.ai, open <b>Settings → Connectors</b> and choose <b>Add custom connector</b>.</li>
-        <li>Name it <b>OpenMarkdown Cloud</b> and paste <code>https://mcp.openmarkdown.dev/mcp</code>.</li>
-        <li>Sign in with <b>the same email you use in the app</b>. It then shows up in the Claude phone app too.</li>
-      </ol>
-      <p><b>On ChatGPT</b></p>
-      <ol class="beta-steps">
-        <li>In ChatGPT (the Mac app or chatgpt.com), open <b>Plugins</b>, choose <b>Add</b>, then <b>Add custom MCP server</b>.</li>
-        <li>Name it <b>OpenMarkdown Cloud</b> and paste <code>https://mcp.openmarkdown.dev/mcp</code>.</li>
-        <li>Sign in with <b>the same email you use in the app</b>.</li>
-      </ol>
-      <p>On ChatGPT Plus, reading and writing both work.</p>
-    </section>
-
-    <section class="guide-sec" id="about">
-      <h2>About the beta</h2>
-      <p>The beta is the same OpenMarkdown app with OpenMarkdown Anywhere turned on. Installing it replaces the OpenMarkdown in your Applications folder; your files and settings stay as they are, and it moves you to the regular release on its own once Anywhere is out for everyone.</p>
-      <p>What we’re testing this time:</p>
-      <ul>
-        <li>Signing in to OpenMarkdown Anywhere from the app.</li>
-        <li>Syncing one folder, including between two Macs.</li>
-        <li>History for every note, and restoring an earlier version.</li>
-        <li>Reading and editing your notes from Claude and ChatGPT on your Mac, and from Claude on the web and on your phone.</li>
-        <li>Upgrading to Anywhere+.</li>
-      </ul>
-    </section>
-
-    <section class="guide-sec" id="go-back">
-      <h2>Going back to the regular release</h2>
-      <p>Download OpenMarkdown from the <a href="/#download">home page</a>, open the disk image and drag OpenMarkdown into Applications, replacing the beta. Your files on disk are untouched. The regular app then gets regular updates again and doesn’t show Anywhere.</p>
-    </section>
-
-    <section class="guide-sec" id="feedback">
-      <h2>Telling us what broke</h2>
-      <p>The fastest way is right inside the app. It takes three steps, and nothing leaves your Mac until you press Send.</p>
-      <ol class="beta-steps">
-        <li><b>Open the command palette.</b> Press <kbd>⇧⌘P</kbd>, type <b>feedback</b>, and choose <b>Send feedback</b>.</li>
-        <li><b>Say what happened.</b> What you did, what you expected, and what happened instead. The app adds its version, macOS version and language below your note; you can see it, and delete it. Add your email only if you’d like a reply.</li>
-        <li><b>Press Send.</b> It comes straight to us. If you left an email, we’ll write back.</li>
-      </ol>
-      <p>Can’t open the app? Email <a href="mailto:support@openmarkdown.dev">support@openmarkdown.dev</a>.</p>
-    </section>
-
   </main>
 
   <!-- BEGIN site-footer (generated — do not edit) -->
@@ -231,49 +148,5 @@
     </div>
   </footer>
   <!-- END site-footer -->
-
-  <script>
-  (function () {
-    var nav = document.getElementById('nav');
-    if (!nav) return;
-    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
-    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
-  })();
-  </script>
-
-  <!-- BEGIN site-analytics (generated — do not edit) -->
-  <!-- Analytics loader: cookieless, no PII, production host only; known test paths
-       are not counted. Defined once in site-chrome/analytics.html (spec:
-       landing-page-analytics); this page's own events are in its own script. -->
-  <script>
-  (function () {
-    'use strict';
-    if (location.hostname !== 'openmarkdown.dev') return;
-    var TEST_PATHS = ['/agent-smoke-test'];
-    window.goatcounter = window.goatcounter || {};
-    window.goatcounter.path = function (p) {
-      return TEST_PATHS.indexOf(p) !== -1 ? null : p;
-    };
-    var ENDPOINT = 'https://openmarkdown.goatcounter.com/count';
-    var s = document.createElement('script');
-    s.async = true;
-    s.setAttribute('data-goatcounter', ENDPOINT);
-    s.src = 'https://gc.zgo.at/count.js';
-    document.head.appendChild(s);
-  })();
-  </script>
-  <!-- END site-analytics -->
-
-  <!-- One event: a beta download (production host only, like the loader). -->
-  <script>
-  (function () {
-    var a = document.getElementById('betaDownload');
-    if (!a) return;
-    a.addEventListener('click', function () {
-      var g = window.goatcounter;
-      if (g && g.count) g.count({ path: 'download-beta', event: true });
-    });
-  })();
-  </script>
 </body>
 </html>
