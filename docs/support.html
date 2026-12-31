@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Titled for the question people arrive with. The nav calls this Pricing
-       because "what does this cost, what's the catch" is what brings someone
-       here, and the honest answer is the $0 card. The URL stays /support: it is
-       already linked from outside and the page's other half really is asking
-       for support (contract: supporter-page). -->
+  <!-- The pricing page. The URL stays /support (already linked from outside,
+       from the app's announcement and from the nav's "Pricing"), so nothing
+       redirects. Since change cloud-billing (design D16) it carries the three
+       plans and, below them, the one-time supporter tiers. LAUNCH-GATED BY
+       BRANCH: this version lives on the cloud-billing branch until launch. -->
   <title>Pricing — OpenMarkdown</title>
-  <meta name="description" content="OpenMarkdown is free, local, and account-free. If you want to help build what's next, you can back it — a one-time supporter tier, no subscription.">
+  <meta name="description" content="OpenMarkdown is free forever, with no account. Anywhere adds encrypted sync and Claude and ChatGPT on the web: free for 1 MB, or Anywhere+ at $48 a year.">
   <link rel="canonical" href="https://openmarkdown.dev/support">
   <link rel="alternate" type="text/markdown" href="/support.md">
   <meta name="theme-color" content="#17171A">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenMarkdown">
   <meta property="og:title" content="Pricing — OpenMarkdown">
-  <meta property="og:description" content="Free, local, account-free. Back OpenMarkdown to help build what's next — one time, no subscription.">
+  <meta property="og:description" content="Free, local, no account. Sync with Anywhere when you want it: free to start, Anywhere+ at $48 a year.">
   <meta property="og:url" content="https://openmarkdown.dev/support">
   <meta property="og:image" content="https://openmarkdown.dev/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="OpenMarkdown — Feather-light. Light-speed.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pricing — OpenMarkdown">
-  <meta name="twitter:description" content="Free, local, account-free. Back OpenMarkdown to help build what's next — one time, no subscription.">
+  <meta name="twitter:description" content="Free, local, no account. Sync with Anywhere when you want it: free to start, Anywhere+ at $48 a year.">
   <meta name="twitter:image" content="https://openmarkdown.dev/assets/og-image.png">
   <meta name="twitter:image:alt" content="OpenMarkdown — Feather-light. Light-speed.">
 
@@ -48,7 +48,7 @@
     "@type": "WebPage",
     "name": "Pricing — OpenMarkdown",
     "url": "https://openmarkdown.dev/support",
-    "description": "OpenMarkdown is free, local, and account-free. If you want to help build what's next, you can back it — a one-time supporter tier, no subscription.",
+    "description": "OpenMarkdown is free forever, with no account. Anywhere adds encrypted sync and Claude and ChatGPT on the web: free for 1 MB, or Anywhere+ at $48 a year.",
     "isPartOf": {
       "@type": "WebSite",
       "name": "OpenMarkdown",
@@ -62,11 +62,12 @@
   }
   </script>
 
-  <!-- Page-scoped styles: Obsidian-inspired dark value-first hero + paper tier cards.
-       Self-contained (no external request); uses shared site.css tokens.
-       Contract: openspec supporter-page (self-contained — no embedded Stripe). -->
+  <!-- Page-scoped styles: dark value-first hero, three plan cards, then the
+       one-time supporter tiers as their own block. Self-contained (no external
+       request); uses shared site.css tokens. No embedded Stripe: every
+       payment is an outbound link (contract: supporter-page). -->
   <style>
-    /* Dark hero band (full-bleed), value-first — mirrors Obsidian's "Free …" hero. */
+    /* Dark hero band (full-bleed), value-first. */
     .sup-hero { background: var(--ink); color: #F4F0E6; text-align: center;
       margin-top: calc(-1 * var(--nav-h));  /* pull up under the transparent nav */
       padding: calc(var(--nav-h) + clamp(4rem, 12vw, 7.5rem)) 1.5rem clamp(3.5rem, 8vw, 6rem); }
@@ -81,43 +82,103 @@
       font-size: 0.8rem; letter-spacing: 0.02em; color: #8f8a7f; text-decoration: none; }
     .sup-hero .cue:hover { color: #F4F0E6; }
 
-    /* Tier section (paper) */
     .sup-wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
-    .sup-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-      gap: 1.25rem; margin: clamp(3rem, 7vw, 4.5rem) 0 0; }
-    .sup-card { border: 1px solid var(--line); border-radius: 1rem; background: var(--paper);
-      padding: 2rem 1.9rem; display: flex; flex-direction: column; }
-    .sup-card.founding { border-color: rgba(23,23,26,0.42); }
-    /* the free tier sits on canvas rather than paper: it reads as the ground
-       you already stand on, not a third thing to buy */
-    .sup-card.free { background: var(--canvas); border-color: transparent; }
-    .sup-card.free .sup-price { font-size: clamp(2.7rem, 6vw, 3.4rem); }
-    .sup-card.free .sup-perks li::before { content: "✓"; color: var(--emerald); }
-    .sup-card.free code { font-family: var(--mono); font-size: 0.86em; }
-    .sup-name { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--signal); }
-    .sup-card.founding .sup-name { color: var(--fg); }
-    .sup-price { font-family: var(--sans); font-weight: 800; letter-spacing: -0.035em;
+
+    /* The app: a box of its own above the plans — $0, no account. Canvas
+       ground and no border, so it reads lighter than the two plan cards. */
+    .app-band { margin-top: clamp(3rem, 7vw, 4.5rem); background: var(--canvas); border-radius: 1rem;
+      padding: clamp(2rem, 4vw, 2.6rem) clamp(1.5rem, 3vw, 2.2rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; }
+    .app-band .who { display: flex; flex-direction: column; gap: 0.55rem; }
+    .app-band .plan-name { color: var(--fg); }
+    .app-band .amt { font-weight: 800; letter-spacing: -0.035em; font-size: clamp(2.4rem, 5vw, 2.9rem); line-height: 1; }
+    .app-band .amt small { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: var(--signal); margin-left: 0.35rem; }
+    .app-band .facts { flex: 1 1 18rem; max-width: 30rem; color: #6f6b63; font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+    .app-band code { font-family: var(--mono); font-size: 0.86em; }
+    .app-band .btn { margin-left: auto; background: transparent; color: var(--fg); border-color: var(--line); font-weight: 500; padding: 0.8rem 1.5rem; }
+    .app-band .btn:hover { background: var(--surface); opacity: 1; }
+    @media (max-width: 44rem) { .app-band .btn { margin-left: 0; } }
+
+    /* Billing toggle: two radios drawn as one pill. Pure CSS, so the monthly
+       price is one click away without JS; yearly is the default. */
+    .bill { position: absolute; opacity: 0; pointer-events: none; }
+    .bill-toggle { display: flex; justify-content: center; margin: 2.5rem 0 0; }
+    .bill-toggle span { display: inline-flex; gap: 0.2rem; padding: 0.25rem; border: 1px solid var(--line);
+      border-radius: 999px; background: var(--paper); }
+    .bill-toggle label { font-family: var(--mono); font-size: 0.82rem; padding: 0.45rem 1.1rem;
+      border-radius: 999px; cursor: pointer; color: var(--signal); }
+    #billYearly:checked ~ .bill-toggle label[for="billYearly"],
+    #billMonthly:checked ~ .bill-toggle label[for="billMonthly"] { background: var(--ink); color: var(--paper); }
+    #billYearly:focus-visible ~ .bill-toggle label[for="billYearly"],
+    #billMonthly:focus-visible ~ .bill-toggle label[for="billMonthly"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Two plans on ONE grid: each card spans the same eleven rows through
+       subgrid, so every feature row lines up across the cards at any width.
+       On a phone the cards stack and each row keeps its label. */
+    .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; margin-top: 1.5rem; }
+    @media (max-width: 44rem) { .plans { grid-template-columns: minmax(0, 1fr); } .plan + .plan { margin-top: 1.25rem; } }
+    .plan { position: relative; overflow: hidden; grid-row: span 11; display: grid; grid-template-rows: subgrid; row-gap: 0;
+      border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); padding: 1.9rem 1.8rem 1.8rem; }
+    .plan.paid { border: 2px solid var(--ink); }
+    .plan-name { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal); }
+    .plan.paid .plan-name { color: var(--fg); }
+    .plan .plan-name .lockup { font-size: 1.4rem; color: var(--fg); }
+    .plan-price { font-family: var(--sans); font-weight: 800; letter-spacing: -0.035em;
       font-size: clamp(2.7rem, 6vw, 3.4rem); line-height: 1; margin-top: 0.7rem; color: var(--fg); }
-    .sup-price .cur { font-size: 0.85rem; font-weight: 600; color: var(--signal); margin-left: 0.25rem; }
-    .sup-per { font-size: 0.9rem; color: var(--signal); margin-top: 0.5rem; }
-    .sup-card .sup-perks { list-style: none; padding: 0; margin: 1.5rem 0 1.9rem;
-      display: flex; flex-direction: column; gap: 0.7rem; }
-    .sup-card .sup-perks li { position: relative; padding-left: 1.4rem; font-size: 0.95rem;
-      line-height: 1.5; text-wrap: pretty; }
-    .sup-card .sup-perks li::before { content: "+"; position: absolute; left: 0; top: 0;
-      color: var(--signal); font-family: var(--mono); }
-    .sup-card .btn { margin-top: auto; text-align: center; padding: 0.9rem 1rem;
-      border-radius: 0.6rem; font-size: 0.95rem; }
+    .plan-price small { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: var(--signal); margin-left: 0.3rem; }
+    .plan-per { font-size: 0.9rem; color: var(--signal); margin-top: 0.5rem; }
+    /* Yearly and monthly prices share one grid cell; the hidden one keeps its
+       space (visibility, not display), so the card never changes height. */
+    .price-stack { display: grid; }
+    .price-stack > * { grid-area: 1 / 1; }
+    .price-stack .monthly { visibility: hidden; }
+    #billMonthly:checked ~ .plans .price-stack .monthly { visibility: visible; }
+    #billMonthly:checked ~ .plans .price-stack .yearly { visibility: hidden; }
+    .plan-price .was { font-size: 0.5em; font-weight: 600; color: var(--signal); text-decoration: line-through; letter-spacing: -0.01em; }
+    .plan-price .now { color: var(--emerald); }
+    .rows-head { margin-top: 1.4rem; }
+    .frow { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.62rem 0;
+      border-top: 1px solid var(--line-soft); font-size: 0.95rem; }
+    .frow .k { color: #6f6b63; }
+    .frow .v { text-align: right; font-weight: 600; }
+    .frow .v.no { color: #b7b3aa; font-weight: 400; }
+    .frow .v.ok { color: var(--emerald); }
+    .frow .gain { display: block; font-family: var(--mono); font-size: 0.68rem; font-weight: 400; color: #14633F; }
+    .tag-soon { font-family: var(--mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; color: #a7a59e;
+      border: 1px solid #c9c6bd; border-radius: 0.2rem; padding: 0.1rem 0.3rem; white-space: nowrap; }
+    .plan .btn { align-self: end; justify-content: center; margin-top: 1.5rem; padding: 0.9rem 1rem; border-radius: 0.6rem; font-size: 0.95rem; }
+    .plan:not(.paid) .btn { background: transparent; color: var(--fg); border-color: var(--line); font-weight: 500; }
+    .plan:not(.paid) .btn:hover { background: var(--surface); opacity: 1; }
+    /* corner ribbon: absolutely placed, yearly only, so nothing reflows */
+    .ribbon { position: absolute; top: 1.35rem; right: -2.6rem; width: 10rem; transform: rotate(45deg); text-align: center;
+      background: var(--emerald); color: #fff; font-family: var(--mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.3rem 0; }
+    #billMonthly:checked ~ .plans .ribbon { visibility: hidden; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .plans-note { text-align: center; margin-top: 1.25rem; font-size: 0.92rem; color: var(--signal); }
+    .plans-note.manage { margin-top: 0.4rem; }
+
+    /* Back OpenMarkdown — the one-time tiers, a block of their own below. */
+    .back { margin-top: clamp(3.5rem, 8vw, 5rem); border-top: 1px solid var(--line); padding-top: 2.25rem; }
+    .back h2 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.5rem, 3.2vw, 2rem); }
+    .back > p { margin-top: 0.5rem; color: var(--signal); max-width: 38rem; text-wrap: pretty; }
+    .backers { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
+    .backer { border: 1px solid var(--line); border-radius: 1rem; padding: 1.6rem 1.7rem; display: flex; flex-direction: column; }
+    .backer.founding { border-color: rgba(23,23,26,0.42); }
+    .backer .plan-price { font-size: clamp(2.1rem, 5vw, 2.6rem); }
+    .backer .plan-price .cur { font-size: 0.8rem; font-weight: 600; color: var(--signal); margin-left: 0.25rem; letter-spacing: 0; }
+    .backer .perks { list-style: none; padding: 0; margin: 1.2rem 0 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .backer .perks li { position: relative; padding-left: 1.4rem; font-size: 0.95rem; line-height: 1.5; text-wrap: pretty; }
+    .backer .perks li::before { content: "+"; position: absolute; left: 0; top: 0; color: var(--signal); font-family: var(--mono); }
+    .backer .btn { margin-top: auto; justify-content: center; padding: 0.85rem 1rem; border-radius: 0.6rem; font-size: 0.95rem; }
 
     /* Secondary payment route under the tiers — a quiet line, not a card */
     .sup-alt { text-align: center; margin: 1.5rem 0 0; font-size: 0.95rem; color: var(--signal); }
 
-    /* Where the money goes / other ways to help — two quiet panels under the tiers */
+    /* Where the money goes / other ways to help — two quiet panels */
     .sup-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
       gap: 1.25rem; margin: clamp(2.5rem, 6vw, 3.5rem) 0 0; }
     .sup-panel { border-top: 1px solid var(--line); padding: 1.6rem 0.25rem 0; }
-    .sup-panel h2 { font-family: var(--mono); font-size: 0.8rem; font-weight: 500;
+    .sup-panel h3 { font-family: var(--mono); font-size: 0.8rem; font-weight: 500;
       letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal); }
     .sup-panel ul { list-style: none; padding: 0; margin: 1.1rem 0 0;
       display: flex; flex-direction: column; gap: 0.65rem; }
@@ -126,7 +187,6 @@
     .sup-panel li::before { content: "·"; position: absolute; left: 0.35rem; top: 0;
       color: var(--signal); font-family: var(--mono); }
 
-    /* Honesty note — understated, values-forward (the Signal lesson) */
     .sup-honest { max-width: 40rem; margin: clamp(2.75rem, 6vw, 4rem) auto 0; text-align: center; }
     .sup-honest p { color: var(--signal); font-size: 0.98rem; line-height: 1.6; text-wrap: pretty; }
     .sup-honest .back-home { display: inline-block; margin-top: 1.75rem; }
@@ -150,6 +210,7 @@
       </div>
       <div class="links">
         <a href="/demo" id="navDemo">Demo</a>
+        <a href="/anywhere">Anywhere</a>
         <a href="/support" aria-current="page">Pricing</a>
         <a href="/docs/">Docs</a>
         <a href="https://github.com/OpenMarkdown-dev/OpenMarkdown-releases">GitHub</a>
@@ -184,51 +245,96 @@
     <div class="inner">
       <h1>Free. Local. Yours.</h1>
       <p class="sub">No account, no tracking, no strings.</p>
-      <p class="lede">OpenMarkdown is free forever. If you want to help build what's next, you can back it. One time, not a subscription.</p>
-      <a class="cue" href="#tiers">What it costs ↓</a>
+      <p class="lede">OpenMarkdown is free forever. Sync is there when you want it.</p>
+      <a class="cue" href="#plans">What it costs ↓</a>
     </div>
   </section>
 
   <main class="sup-wrap">
-    <section id="tiers">
-      <div class="sup-tiers">
-        <!-- The free tier is a CARD, not a sentence. The page has always said
-             "free forever" in its lede, but a tier row showing only the two paid tiers
-             reads as two prices — the one number people came for was the one
-             thing left as prose. Its CTA is Download because that is the honest
-             next step for someone who arrived via the nav's "Pricing"
-             (contract: supporter-page / 免费档以并排档位卡呈现). It lists what
-             you get, never what a paid tier would add: nothing in the app is
-             held back. -->
-        <div class="sup-card free">
-          <div class="sup-name">The app</div>
-          <div class="sup-price">$0</div>
-          <div class="sup-per">forever, no account</div>
-          <ul class="sup-perks">
-            <li>The whole app — nothing held back</li>
-            <li>No account, no tracking, no strings</li>
-            <li>Your notes stay plain <code>.md</code> files on your own disk</li>
-          </ul>
-          <a class="btn" href="/#download">Download</a>
+    <section id="plans" aria-label="Plans">
+      <!-- The app itself: free, no account. Its own lighter box, not a third card. -->
+      <div class="app-band">
+        <div class="who"><span class="plan-name">OpenMarkdown</span><span class="amt">$0 <small>forever</small></span></div>
+        <span class="facts">The whole app, no account. Your notes stay plain <code>.md</code> files on your disk.</span>
+        <a class="btn" href="/#download">Download</a>
+      </div>
+
+      <!-- Yearly / Monthly: radios before the cards so CSS alone can switch the
+           Plus price. The first-year $29 applies to yearly only (design D11);
+           $48 is the real regular price. 29 / 12 = 2.42. -->
+      <input class="bill" type="radio" name="billing" id="billYearly" checked>
+      <input class="bill" type="radio" name="billing" id="billMonthly">
+      <div class="bill-toggle" data-twin="omit"><span role="group" aria-label="Billing period"><label for="billYearly">Yearly</label><label for="billMonthly">Monthly</label></span></div>
+
+      <!-- Both cards carry the same rows in the same order (subgrid). -->
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-name"><span class="lockup"><svg viewBox="0 0 208 128" aria-hidden="true"><rect x="5" y="5" width="198" height="118" rx="10" fill="none" stroke="currentColor" stroke-width="10"/><g fill="#9A9A9A"><polygon points="44,30 57,30 51,98 38,98"/><polygon points="77,30 90,30 84,98 71,98"/><polygon points="30,44 90,44 90,56 30,56"/><polygon points="30,73 90,73 90,85 30,85"/></g><path transform="translate(68,0)" fill="currentColor" d="M30 98V30h20l20 25 20-25h20v68H90V59L70 84 50 59v39z"/></svg>Anywhere</span></div>
+          <div class="price-stack">
+            <div><div class="plan-price">$0 <small>with a free account</small></div><div class="plan-per">No card needed</div></div>
+          </div>
+          <div class="rows-head"></div>
+          <div class="frow"><span class="k">Synced folders</span> <span class="v">1</span></div>
+          <div class="frow"><span class="k">Cloud space</span> <span class="v">1 MB</span></div>
+          <div class="frow"><span class="k">File size</span> <span class="v">1 MB</span></div>
+          <div class="frow"><span class="k">History</span> <span class="v">7 days</span></div>
+          <div class="frow"><span class="k">Claude and ChatGPT on the web</span> <span class="v ok"><span aria-hidden="true">✓</span> <span class="vh">Included</span></span></div>
+          <div class="frow"><span class="k">Priority feedback</span> <span class="v no"><span aria-hidden="true">—</span> <span class="vh">Not included</span></span></div>
+          <div class="frow"><span class="k">Publish a page</span> <span class="v no"><span aria-hidden="true">—</span> <span class="vh">Not included</span></span></div>
+          <a class="btn" href="/anywhere#start">Create a free account</a>
         </div>
 
-        <div class="sup-card">
-          <div class="sup-name">Supporter</div>
-          <div class="sup-price">$10<span class="cur">USD</span></div>
-          <div class="sup-per">one-time</div>
-          <ul class="sup-perks">
+        <div class="plan paid">
+          <span class="ribbon" aria-hidden="true">New accounts</span>
+          <div class="plan-name"><!-- the lockup sits inside the name, so the card's row grid is unchanged --><span class="lockup"><svg viewBox="0 0 208 128" aria-hidden="true"><rect x="5" y="5" width="198" height="118" rx="10" fill="none" stroke="currentColor" stroke-width="10"/><g fill="#9A9A9A"><polygon points="44,30 57,30 51,98 38,98"/><polygon points="77,30 90,30 84,98 71,98"/><polygon points="30,44 90,44 90,56 30,56"/><polygon points="30,73 90,73 90,85 30,85"/></g><path transform="translate(68,0)" fill="currentColor" d="M30 98V30h20l20 25 20-25h20v68H90V59L70 84 50 59v39z"/></svg>Anywhere<span class="p">+</span></span></div>
+          <div class="price-stack">
+            <div class="yearly"><div class="plan-price"><span class="was"><span class="vh">Regular price </span>$48</span> <span class="now">$29</span> <small>/ first year</small></div><div class="plan-per">then $48/year · about $2.42 a month in year one</div></div>
+            <div class="monthly"><div class="plan-price">$5 <small>/ month</small></div><div class="plan-per">Billed monthly</div></div>
+          </div>
+          <div class="rows-head"></div>
+          <div class="frow"><span class="k">Synced folders</span> <span class="v">1</span></div>
+          <div class="frow"><span class="k">Cloud space</span> <span class="v">10 GB<small class="gain"><span class="vh"> (</span>10,000× Free<span class="vh">)</span></small></span></div>
+          <div class="frow"><span class="k">File size</span> <span class="v">50 MB<small class="gain"><span class="vh"> (</span>50× Free<span class="vh">)</span></small></span></div>
+          <div class="frow"><span class="k">History</span> <span class="v">3 months<small class="gain"><span class="vh"> (</span>13× longer<span class="vh">)</span></small></span></div>
+          <div class="frow"><span class="k">Claude and ChatGPT on the web</span> <span class="v ok"><span aria-hidden="true">✓</span> <span class="vh">Included</span></span></div>
+          <div class="frow"><span class="k">Priority feedback</span> <span class="v ok"><span aria-hidden="true">✓</span> <span class="vh">Included</span></span></div>
+          <div class="frow"><span class="k">Publish a page</span> <span class="v"><span class="tag-soon">COMING SOON</span></span></div>
+          <a class="btn" href="/anywhere#start">Get Anywhere+</a>
+        </div>
+      </div>
+      <p class="plans-note">Not sure? Anywhere+ comes with a full refund within 7 days. <a href="/anywhere">What Anywhere does →</a></p>
+      <!-- Manage a subscription without the app (change cloud-billing, design D20):
+           Stripe's customer-portal login page — the customer types their email,
+           gets a sign-in link, then cancels, changes the card or downloads
+           invoices. THE one place this URL lives. It is the SANDBOX page during
+           the internal beta; at launch the live account's login URL replaces it
+           (tasks.md 7.3). -->
+      <p class="plans-note manage">Already on Anywhere+? <a href="https://billing.stripe.com/p/login/dRmeV7dcVdLG3b3cDC2Fa00" rel="noopener">Manage your subscription or download invoices</a> with just your email, no app needed.</p>
+    </section>
+
+    <!-- The one-time supporter tiers, a block of their own under the plans
+         (design D16). Two outbound Stripe links, unchanged. -->
+    <section class="back" id="back" aria-labelledby="back-h">
+      <div class="eyebrow">Back OpenMarkdown</div>
+      <h2 id="back-h">Like OpenMarkdown? Back it.</h2>
+      <p>A one-time payment, not a subscription. It keeps OpenMarkdown independent and changes nothing in the app.</p>
+      <div class="backers">
+        <div class="backer">
+          <div class="plan-name">Supporter</div>
+          <div class="plan-price">$10<span class="cur">USD</span></div>
+          <div class="plan-per">one-time</div>
+          <ul class="perks">
             <li>Your name in our supporters file</li>
             <li>A supporter badge</li>
             <li>Early development notes</li>
           </ul>
           <a class="btn" href="https://buy.stripe.com/bJe00dfl3cHCaDv3322Fa02">Back it — $10</a>
         </div>
-
-        <div class="sup-card founding">
-          <div class="sup-name">Founding Supporter</div>
-          <div class="sup-price">$50<span class="cur">USD</span></div>
-          <div class="sup-per">one-time</div>
-          <ul class="sup-perks">
+        <div class="backer founding">
+          <div class="plan-name">Founding Supporter</div>
+          <div class="plan-price">$50<span class="cur">USD</span></div>
+          <div class="plan-per">one-time</div>
+          <ul class="perks">
             <li>Everything in Supporter</li>
             <li>Try new features first — experimental builds before they ship</li>
             <li>Development updates and a direct line to us</li>
@@ -237,19 +343,17 @@
           <a class="btn" href="https://buy.stripe.com/dRmeV7dcVdLG3b3cDC2Fa00">Founding Supporter — $50</a>
         </div>
       </div>
-      <!-- A second way to pay, one line, not a fourth card: Sponsors amounts are
+      <!-- A second way to pay, one line, not a card: Sponsors amounts are
            custom, so it cannot honestly carry a price. frequency=one-time opens
-           GitHub on the one-time tab, so "one-time, not a subscription" holds on
-           arrival (contract: supporter-page / GitHub Sponsors 是次要入口).
-           Personal page until the OpenMarkdown-dev org page is approved. -->
+           GitHub on the one-time tab (contract: supporter-page / GitHub
+           Sponsors 是次要入口). -->
       <p class="sup-alt">Prefer GitHub? <a href="https://github.com/sponsors/XueyanZhang?frequency=one-time">Sponsor us on GitHub</a></p>
 
-      <!-- Costs list names only what we pay for today; a future hosted
-           feature gets a line here when it exists, not before
-           (contract: supporter-page / 钱花在哪只列当下真实开销). -->
+      <!-- Costs list names only what we pay for today (contract: supporter-page
+           / 钱花在哪只列当下真实开销). -->
       <div class="sup-more">
         <section class="sup-panel" aria-labelledby="sup-costs">
-          <h2 id="sup-costs">Where the money goes</h2>
+          <h3 id="sup-costs">Where the money goes</h3>
           <ul>
             <li>Apple developer account — signing and notarizing the macOS app</li>
             <li>The openmarkdown.dev domain</li>
@@ -258,7 +362,7 @@
           </ul>
         </section>
         <section class="sup-panel" aria-labelledby="sup-free">
-          <h2 id="sup-free">Other ways to help — free</h2>
+          <h3 id="sup-free">Other ways to help — free</h3>
           <ul>
             <li><a href="https://www.producthunt.com/products/openmarkdown" target="_blank" rel="noopener noreferrer">Upvote or review us on Product Hunt</a></li>
             <li><a href="https://github.com/OpenMarkdown-dev/OpenMarkdown-releases">Star us on GitHub</a></li>
@@ -317,6 +421,10 @@
       </div>
       <div class="foot-base">
         <span class="foot-copy">© 2026 OpenMarkdown</span>
+        <span class="foot-legal">
+          <a href="/terms">Terms<span class="foot-long"> of Service</span></a>
+          <a href="/privacy">Privacy<span class="foot-long"> Policy</span></a>
+        </span>
       </div>
     </div>
   </footer>

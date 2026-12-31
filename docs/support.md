@@ -1,19 +1,69 @@
 <!-- Generated from site/support.html by scripts/build-page-twins.mjs — do not edit; edit the page and re-run. -->
 # Pricing — OpenMarkdown
 
-> OpenMarkdown is free, local, and account-free. If you want to help build what's next, you can back it — a one-time supporter tier, no subscription.
+> OpenMarkdown is free forever, with no account. Anywhere adds encrypted sync and Claude and ChatGPT on the web: free for 1 MB, or Anywhere+ at $48 a year.
 
-The app
+OpenMarkdown$0 forever
 
-$0
+The whole app, no account. Your notes stay plain `.md` files on your disk. [Download](https://openmarkdown.dev/#download)
 
-forever, no account
+Anywhere
 
-- The whole app — nothing held back
-- No account, no tracking, no strings
-- Your notes stay plain `.md` files on your own disk
+$0 with a free account
 
-[Download](https://openmarkdown.dev/#download)
+No card needed
+
+Synced folders 1
+
+Cloud space 1 MB
+
+File size 1 MB
+
+History 7 days
+
+Claude and ChatGPT on the web Included
+
+Priority feedback Not included
+
+Publish a page Not included
+
+[Create a free account](https://openmarkdown.dev/anywhere#start)
+
+Anywhere+
+
+Regular price $48 $29 / first year
+
+then $48/year · about $2.42 a month in year one
+
+$5 / month
+
+Billed monthly
+
+Synced folders 1
+
+Cloud space 10 GB (10,000× Free)
+
+File size 50 MB (50× Free)
+
+History 3 months (13× longer)
+
+Claude and ChatGPT on the web Included
+
+Priority feedback Included
+
+Publish a page COMING SOON
+
+[Get Anywhere+](https://openmarkdown.dev/anywhere#start)
+
+Not sure? Anywhere+ comes with a full refund within 7 days. [What Anywhere does →](https://openmarkdown.dev/anywhere)
+
+Already on Anywhere+? [Manage your subscription or download invoices](https://billing.stripe.com/p/login/dRmeV7dcVdLG3b3cDC2Fa00) with just your email, no app needed.
+
+Back OpenMarkdown
+
+### Like OpenMarkdown? Back it.
+
+A one-time payment, not a subscription. It keeps OpenMarkdown independent and changes nothing in the app.
 
 Supporter
 
@@ -42,14 +92,14 @@ one-time
 
 Prefer GitHub? [Sponsor us on GitHub](https://github.com/sponsors/XueyanZhang?frequency=one-time)
 
-### Where the money goes
+#### Where the money goes
 
 - Apple developer account — signing and notarizing the macOS app
 - The openmarkdown.dev domain
 - Download mirror servers, so the app downloads fast where GitHub is slow
 - Whatever's left goes into building what's next
 
-### Other ways to help — free
+#### Other ways to help — free
 
 - [Upvote or review us on Product Hunt](https://www.producthunt.com/products/openmarkdown)
 - [Star us on GitHub](https://github.com/OpenMarkdown-dev/OpenMarkdown-releases)
