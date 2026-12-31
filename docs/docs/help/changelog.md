@@ -2,6 +2,16 @@
 
 What changed in each release, newest first. Download the latest from the [home page](/#download).
 
+## 0.17.0
+
+*(Screenshot: OpenMarkdown Anywhere: your notes, anywhere)*
+
+OpenMarkdown Anywhere: your notes, anywhere
+- Sync a folder between your Macs, free to start
+- Edit your notes from Claude, ChatGPT or Gemini, even on your phone
+- PDFs already in a synced folder start uploading and count toward storage
+- Linux: the app now needs only glibc 2.35 (Ubuntu 22.04, Debian 12 and newer)
+
 ## 0.16.7
 
 *(Screenshot: Drag Homes and panels into your favorite order)*

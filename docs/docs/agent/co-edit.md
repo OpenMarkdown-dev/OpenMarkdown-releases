@@ -25,7 +25,7 @@ Tick a box or write an `@agent` line; once you stop typing, the watching agent p
 
 ## Seeing what it did
 
-A section glows from the moment the agent reads it until its write lands, so you can see where it is working. One pass can touch several places. When it finishes, a small sign on the note you have open says **Agent finished N section(s)**; **Jump** takes you to each of them in turn.
+A section glows from the moment the agent reads it until its write lands, so you can see where it is working. One pass can touch several places. When it finishes, a small sign on the note you have open says how many sections it finished (for example **Agent finished 2 sections**); **Jump** takes you to each of them in turn.
 
 ## Undoing it
 

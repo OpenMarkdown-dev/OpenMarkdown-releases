@@ -23,6 +23,16 @@ Each is off until you turn it on in Settings, and turning it off undoes exactly 
 - **$VISUAL editor:** one marked block in your shell's startup file.
 - **Default app for `.md`:** registers OpenMarkdown with macOS, remembering the app before it so it can hand back.
 
+## OpenMarkdown Anywhere
+
+Sync is off until you sign in and pick a folder. Then, and only for that one folder:
+
+- **Your notes go to our sync service** on Cloudflare: the notes and attachments in the folder, their earlier versions, and their names. They travel and are stored encrypted, but not end-to-end: our servers can read them, because merging edits from two devices and answering your AI app both need the text.
+- **Sign-in goes through WorkOS**, which keeps your email address and account ID.
+- **AI apps you connect** (Claude, ChatGPT) read and write the cloud copy of that folder, and nothing else.
+
+Everything else on your computer stays there. The full list, with what each provider keeps and for how long, is in the [privacy policy](/privacy). How to use it: [Get started with Anywhere](/docs/anywhere/get-started/).
+
 ## Deleting the cloud copy
 
 If you sync a folder and later delete its cloud copy, our host, Cloudflare, can restore its database to any point in the past 30 days, so a recoverable copy may remain on its side for up to 30 days. The storage that holds attachments and backups cannot be recovered once deleted.

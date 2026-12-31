@@ -27,7 +27,7 @@ Start a new Claude Code session and ask:
 Write the plan in plan.md and open it in OpenMarkdown
 ```
 
-The file opens in a tab. From then on, each edit Claude makes shows up in that tab as it lands. A section glows from the moment Claude reads it until its write lands; one pass can touch several places. When Claude finishes, a small sign says **Agent finished N section(s)**, and **Jump** takes you to each of them in turn.
+The file opens in a tab. From then on, each edit Claude makes shows up in that tab as it lands. A section glows from the moment Claude reads it until its write lands; one pass can touch several places. When Claude finishes, a small sign says how many sections it finished (for example **Agent finished 2 sections**), and **Jump** takes you to each of them in turn.
 
 `/openmarkdown:show` does the same for whatever Claude just produced: it writes it to a file and opens it.
 

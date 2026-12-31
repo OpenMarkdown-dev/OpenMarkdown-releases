@@ -1,7 +1,7 @@
 <!-- Generated from site/anywhere.html by scripts/build-page-twins.mjs — do not edit; edit the page and re-run. -->
 # OpenMarkdown Anywhere — encrypted sync for your Markdown notes
 
-> Private, encrypted sync for your Markdown notes between your Macs, and with Claude. In a private beta on macOS: join the waitlist.
+> Private, encrypted sync for your Markdown notes between your Macs, and with Claude, ChatGPT and Gemini. Free to start.
 
 Anywhere
 
@@ -9,11 +9,11 @@ Anywhere
 
 Private, encrypted sync between your Macs, and with the AI chats you ask.
 
-[Join the beta waitlist](https://openmarkdown.dev/anywhere#join) [What’s free](https://openmarkdown.dev/anywhere#start)
+[Get started free](https://openmarkdown.dev/anywhere#join) [What’s free](https://openmarkdown.dev/anywhere#start)
 
-In a private beta on macOS. We’ll send you an invite email when a spot opens.
+Free to start, no card. You sign up in the app.
 
-One Markdown file in the middle, kept in step on two Macs, Claude, and a terminal: each edits it in turn and the change reaches all the others.
+One Markdown file in the middle, kept in step on a Mac, Gemini, Claude, and a terminal: each edits it in turn and the change reaches all the others.
 
 Live sync
 
@@ -25,7 +25,7 @@ Your AI
 
 ### Your notes, in every chat.
 
-Ask Claude to read, search or add to your notes, and watch the change land in the app.
+Ask Claude, ChatGPT or Gemini to read, search or edit your notes, and watch the change land in the app.
 
 Private by design
 
@@ -65,9 +65,9 @@ with a free account
 - 7 days of history
 - No card
 
-[Join the beta waitlist](https://thrilling-flame-55.authkit.app/sign-up)
+[Download OpenMarkdown](https://openmarkdown.dev/#download)
 
-Sign up with your email address to join. When a beta spot opens (macOS for now), we’ll send you an invite email, and you sign in to OpenMarkdown with that same address.
+Then open Settings › Anywhere and choose Sign in. Your first sign-in creates your free account. [How to get started](https://openmarkdown.dev/docs/anywhere/get-started/)
 
 Anywhere+
 
@@ -82,13 +82,13 @@ Anywhere+
 **$5/month** or **$48/year**  
 *New accounts pay $29 for the first year.*
 
-[Join the beta waitlist](https://openmarkdown.dev/anywhere#join)
+[Get started free](https://openmarkdown.dev/anywhere#join)
 
 ### FAQ
 
 **Can I use Anywhere now?**
 
-It’s in a private beta on macOS, and we’re letting people in a few at a time. [Join the waitlist](https://openmarkdown.dev/anywhere#join) and we’ll send you an invite email when a spot opens. The app itself is free and needs no account: [download it](https://openmarkdown.dev/#download) any time.
+Yes. [Download the app](https://openmarkdown.dev/#download), open Settings › Anywhere and choose Sign in. Your first sign-in creates a free account, no card needed. The rest of the app stays free and needs no account.
 
 **What is your refund policy?**
 
@@ -100,8 +100,10 @@ Supporters ($10, one-time) get their name in our supporters file, a supporter ba
 
 **Which AI apps can use my notes?**
 
-Claude (the desktop app and claude.ai), once you connect it to your account. It can read, search and add to the notes in your synced folder. ChatGPT and Claude Code come next; we’re testing them during the beta.
+Claude (the desktop app, claude.ai and the phone app), ChatGPT and Gemini, once you connect them to your account. They can read, search and edit the notes in your synced folder. Agents in your terminal, like Claude Code or Codex, work with the notes on your computer and need no account.
 
 **Do I need an account to use OpenMarkdown?**
 
 No. The app is free and works without an account. You only sign up to sync with Anywhere.
+
+Claude is a trademark of Anthropic, PBC. Gemini is a trademark of Google LLC. ChatGPT is a trademark of OpenAI. OpenMarkdown is not affiliated with or endorsed by them.

@@ -2,6 +2,8 @@
 
 Your agent reaches OpenMarkdown through its MCP server, `openmd mcp`, named `openmarkdown` in every client (it shows as **OpenMarkdown**). It is the app you already installed, answering over stdio: nothing new is downloaded and nothing goes over the network. Connect once per agent.
 
+Want Claude, ChatGPT or Gemini on the web or your phone to use your notes instead? That goes through OpenMarkdown Anywhere: see [Claude](/docs/start/connect-claude/), [ChatGPT](/docs/start/connect-chatgpt/) or [Gemini](/docs/start/connect-gemini/).
+
 This works on macOS and Linux. Agents in your own terminal also need the [command-line tool turned on](/docs/start/install/#turn-on-the-command-line-tool).
 
 ## From the intercom
@@ -12,6 +14,15 @@ On macOS and Linux, the quickest way is the app itself. Press <kbd>⇧⌘A</kbd>
 - Codex: registers the MCP server (`codex mcp add openmarkdown -- openmd mcp`).
 
 **See what runs** shows the exact commands before you click, with how to remove them. OpenCode needs no step: when the intercom starts it, OpenMarkdown is connected for that one session, and your OpenCode config is left as it is.
+
+## Desktop chat apps (macOS)
+
+Open **Settings** (<kbd>⌘,</kbd>) → **AI**. Under **Chat apps** there is one row per chat app: its state, one button and a **⋯**. Nothing is registered until you click; **⋯ → See what runs** shows the exact commands first. An app that is not installed shows **Download**, which opens the vendor's own download page.
+
+- **ChatGPT:** **Connect** registers the MCP server with the Codex command-line tool that ships inside ChatGPT (ChatGPT and Codex share `~/.codex/config.toml`), then opens a new ChatGPT thread. Once connected, the row reads **Connected** and the button **Open**. If an `openmarkdown` entry is already there, nothing is changed, unless that entry is one OpenMarkdown made and its `openmd` can no longer be found: then the row reads **Needs repair**, and **Repair** registers it again by full path. An entry OpenMarkdown made under its old name, `openmd`, also reads **Needs repair**: **Repair** removes it and registers `openmarkdown` in its place (settings you changed by hand on that entry are not carried over). **⋯ → Remove from ChatGPT** removes only the entry OpenMarkdown made (the same as `codex mcp remove openmarkdown`).
+- **Claude:** **Install** makes a Desktop Extension (`OpenMarkdown.mcpb`) and hands it to Claude, which shows its own install dialog. The extension contains no copy of `openmd`: it runs the one inside your OpenMarkdown app, so it stays current as the app updates. Remove it in Claude → Settings → Extensions (**⋯ → Remove from Claude** shows the same, under the row).
+
+Both register the app's own `openmd` by its full path (for example `/Applications/OpenMarkdown.app/Contents/MacOS/openmd`), so they do not need the command-line tool turned on. If you move OpenMarkdown.app, connect again.
 
 ## Let your agent do it
 

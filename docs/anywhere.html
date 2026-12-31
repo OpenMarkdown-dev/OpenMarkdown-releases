@@ -4,13 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- OpenMarkdown Anywhere: the sync + web-AI product page (change cloud-billing,
-       design D16). Public as a beta waitlist page (change settings-nav D24): the
-       launch switch site-src/anywhere-launch.json is { live: true, pricing: false },
-       so this page, its nav link and sitemap row publish while the new pricing
-       page (/support) is still held. Every claim here must be true today: the
-       beta is macOS only, and only Claude is offered as a web AI (CLIENTS below). -->
+       design D16). Open to everyone from the 0.17.0 launch (founder D108/D110,
+       2026-12-29): anyone can create a free account by signing in from the app, so
+       this copy goes live only after the WorkOS waitlist is off (launch checklist
+       L18), in the same site sync as the pricing page (L7-site). Every claim here
+       must be true on the day it goes live: sync is promised between Macs only
+       (Windows / Linux sync untested, L2), and the demo shows only clients tested
+       end to end (CLIENTS below). Third-party marks: OpenAI's brand rules
+       (openai.com/brand, "Plugins") bar ChatGPT logos, screenshots and simulated
+       interfaces in promotion without separate permission, so ChatGPT is named in
+       words only. The hero keeps the Claude and Gemini marks (founder D114,
+       2026-12-30; Google asks for approval of product icons, not obtained), with
+       the trademark line at the end of <main>. -->
   <title>OpenMarkdown Anywhere — encrypted sync for your Markdown notes</title>
-  <meta name="description" content="Private, encrypted sync for your Markdown notes between your Macs, and with Claude. In a private beta on macOS: join the waitlist.">
+  <meta name="description" content="Private, encrypted sync for your Markdown notes between your Macs, and with Claude, ChatGPT and Gemini. Free to start.">
   <link rel="canonical" href="https://openmarkdown.dev/anywhere">
   <link rel="alternate" type="text/markdown" href="/anywhere.md">
   <meta name="theme-color" content="#17171A">
@@ -19,7 +26,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenMarkdown">
   <meta property="og:title" content="OpenMarkdown Anywhere — your notes, anywhere">
-  <meta property="og:description" content="Private, encrypted sync between your Macs, and with Claude. In a private beta: join the waitlist.">
+  <meta property="og:description" content="Private, encrypted sync between your Macs, and with the AI chats you use. Free to start.">
   <meta property="og:url" content="https://openmarkdown.dev/anywhere">
   <meta property="og:image" content="https://openmarkdown.dev/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -27,7 +34,7 @@
   <meta property="og:image:alt" content="OpenMarkdown — Feather-light. Light-speed.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OpenMarkdown Anywhere — your notes, anywhere">
-  <meta name="twitter:description" content="Private, encrypted sync between your Macs, and with Claude. In a private beta: join the waitlist.">
+  <meta name="twitter:description" content="Private, encrypted sync between your Macs, and with the AI chats you use. Free to start.">
   <meta name="twitter:image" content="https://openmarkdown.dev/assets/og-image.png">
   <meta name="twitter:image:alt" content="OpenMarkdown — Feather-light. Light-speed.">
 
@@ -49,7 +56,7 @@
     "@type": "WebPage",
     "name": "OpenMarkdown Anywhere — encrypted sync for your Markdown notes",
     "url": "https://openmarkdown.dev/anywhere",
-    "description": "Private, encrypted sync for your Markdown notes between your Macs, and with Claude. In a private beta on macOS: join the waitlist.",
+    "description": "Private, encrypted sync for your Markdown notes between your Macs, and with Claude, ChatGPT and Gemini. Free to start.",
     "isPartOf": {
       "@type": "WebSite",
       "name": "OpenMarkdown",
@@ -173,6 +180,20 @@
     .aw-sync .bump { animation: awBump 0.45s ease; }
     .aw-sync .lit { animation: awLit 1.4s ease; }
     .aw-sync .state.on { color: var(--emerald); }
+    /* line-art devices around the two windows (D114) */
+    .aw-devices { align-items: end; gap: 2.25rem; grid-template-columns: 0.92fr 1.08fr; padding: 0 0.6rem; }
+    @media (max-width: 44rem) { .aw-devices { grid-template-columns: 1fr; } }
+    .device { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+    .device .screen { width: 100%; border: 2px solid var(--ink); padding: 0.55rem; }
+    .device .screen .window { box-shadow: none; }
+    .device.laptop .screen { border-radius: 0.9rem 0.9rem 0.25rem 0.25rem; }
+    .device.laptop .base { width: 112%; height: 0.8rem; border: 2px solid var(--ink); border-radius: 0.15rem 0.15rem 0.9rem 0.9rem; margin-top: -2px; position: relative; }
+    .device.laptop .base::before { content: ""; position: absolute; left: 50%; top: -2px; transform: translateX(-50%); width: 16%; height: 0.32rem;
+      border: 2px solid var(--ink); border-top: 0; border-radius: 0 0 0.35rem 0.35rem; }
+    .device.desk .screen { border-radius: 0.9rem; padding-bottom: 1.5rem; }
+    .device.desk .neck { display: block; width: 16%; height: 1.9rem; margin-top: -2px; overflow: visible; }
+    .device.desk .neck path { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .device.desk .foot { width: 34%; height: 0.45rem; border: 2px solid var(--ink); border-radius: 0.3rem 0.3rem 0.2rem 0.2rem; }
     /* OS mark before the device name (the founder chose OS marks to name the
        platform): monochrome, currentColor, ~12px */
     .titlebar .os { display: inline-flex; margin-left: 0.5rem; color: #6f6b63; }
@@ -188,21 +209,26 @@
        switch never restarts or desyncs the right side. —— */
     .aw-ai { align-items: end; }
     .aw-left { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
-    .aw-switch { display: flex; flex-wrap: wrap; gap: 0.2rem; padding: 0.22rem; align-self: flex-start; max-width: 100%;
-      border: 1px solid var(--line); border-radius: 0.8rem; background: var(--paper); }
+    /* three short tabs by surface, outline-only active state (D114: no dark
+       fill); the AIs for the active tab go in the caption below */
+    .aw-switch { display: flex; flex-wrap: wrap; gap: 0.4rem; align-self: flex-start; max-width: 100%; }
     .aw-switch[hidden] { display: none; }
-    .aw-switch button { font-family: var(--mono); font-size: 0.72rem; line-height: 1.2; color: var(--signal); white-space: nowrap;
-      background: transparent; border: 0; border-radius: 0.6rem; padding: 0.42rem 0.7rem; cursor: pointer; }
-    .aw-switch button:hover { color: var(--fg); }
+    .aw-switch button { font: inherit; font-size: 0.84rem; font-weight: 700; line-height: 1.2; color: var(--signal); white-space: nowrap;
+      background: transparent; border: 1.5px solid transparent; border-radius: 0.6rem; padding: 0.42rem 1rem; cursor: pointer; }
+    .aw-switch button:hover { color: var(--fg); border-color: var(--line); }
     .aw-switch button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
-    .aw-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .aw-switch button[aria-pressed="true"] { color: var(--fg); border-color: var(--ink); }
+    .aw-cap { font-family: var(--mono); font-size: 0.72rem; color: var(--signal); margin: -0.35rem 0 0 1rem; }
+    .aw-cap[hidden] { display: none; }
+    /* the trademark line at the end of the page (D114) */
+    .aw-tm { font-family: var(--mono); font-size: 0.68rem; line-height: 1.5; color: var(--signal); margin: 0; padding: 0 0 2.5rem; }
 
     .aw-client { display: flex; flex-direction: column; height: 17.5rem; }
     .aw-client .titlebar { flex: none; }
     .aw-client .addr { margin-left: 0.5rem; flex: 1; max-width: 13rem; font-family: var(--mono); font-size: 0.7rem; color: var(--signal);
       background: var(--bg); border: 1px solid var(--line-soft); border-radius: 999px; padding: 0.15rem 0.7rem; display: none; }
-    .aw-client[data-client="claude-web"] .addr, .aw-client[data-client="chatgpt-web"] .addr { display: block; }
-    .aw-client[data-client="claude-web"] .filename, .aw-client[data-client="chatgpt-web"] .filename { display: none; }
+    .aw-client[data-client="claude-web"] .addr { display: block; }
+    .aw-client[data-client="claude-web"] .filename { display: none; }
     .aw-client .body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
     .aw-client .msgs { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
       gap: 0.55rem; padding: 0.9rem 1.1rem 0.6rem; font-size: 0.86rem; line-height: 1.5; }
@@ -228,14 +254,13 @@
     .aw-client .t-only { display: none; }
 
     /* per-client neutral looks (no trade dress, no logos): warm paper for
-       the Claude clients, plain white with a centred column for ChatGPT */
+       the Claude clients. No ChatGPT look at all: OpenAI's brand rules
+       (openai.com/brand, "Plugins") bar ChatGPT logos, screenshots and
+       simulated interfaces in promotion without separate permission, so
+       ChatGPT is named in words only on this page. */
     .aw-client[data-style="chat"][data-client^="claude"] .body { background: #F7F3EA; }
     .aw-client[data-style="chat"][data-client^="claude"] .msg.you { background: #EBE4D6; }
     .aw-client[data-style="chat"][data-client^="claude"] .composer { border-radius: 0.9rem; background: #FFFDF8; }
-    .aw-client[data-client="chatgpt-web"] .body { background: #FFFFFF; }
-    .aw-client[data-client="chatgpt-web"] .msgs { padding-inline: 1.6rem; }
-    .aw-client[data-client="chatgpt-web"] .msg.you { background: #F1F1F1; border-radius: 1.2rem; }
-    .aw-client[data-client="chatgpt-web"] .composer { background: #FFFFFF; box-shadow: 0 0.2rem 0.8rem -0.4rem rgba(0,0,0,0.25); }
 
     /* terminal look (Claude Code): one monospace column, a boxed prompt */
     .aw-client[data-style="term"] .body { background: #1B1B1E; color: #E9E5DC; font-family: var(--mono); }
@@ -351,7 +376,7 @@
     /* Every track is minmax(0, …) and every cell min-width: 0, so no cell can
        push past its track; the checklist then fits its own track (2 columns
        when there is room, else 1) instead of a fixed 2 × max-content that spilled
-       into the waitlist column. Under 62rem the waitlist moves below the list,
+       into the join column. Under 62rem the join block moves below the list,
        under 52rem everything stacks. */
     .aw-free .grid3 { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 19rem); gap: 2rem clamp(2.5rem, 6vw, 5rem); align-items: center; }
     .aw-free .grid3 > * { min-width: 0; }
@@ -368,7 +393,7 @@
     .aw-free .btn { background: #F4F0E6; color: var(--ink); border-color: #F4F0E6; }
     .aw-free .more { white-space: nowrap; display: block; width: max-content; margin: 0.9rem 0 0; font-family: var(--mono); font-size: 0.8rem; color: #b8b2a5; }
     .aw-free .more:hover { color: #F4F0E6; }
-    /* the waitlist (settings-nav D24) */
+    /* the hero note and the #join block (D110) */
     .aw-hero .beta-note { margin-top: 0.9rem; font-family: var(--mono); font-size: 0.8rem; color: #8f8a7f; }
     .aw-join { max-width: 26rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
     .aw-join .join-note { margin-top: 0.8rem; font-size: 0.82rem; line-height: 1.45; color: #b8b2a5; }
@@ -463,17 +488,17 @@
         <h1>Your notes, anywhere.</h1>
         <p class="lede">Private, encrypted sync between your Macs, and with the AI chats you ask.</p>
         <div class="cta-row">
-          <a class="btn" href="#join">Join the beta waitlist</a>
+          <a class="btn" href="#join">Get started free</a>
           <a class="btn ghost" href="#start">What&rsquo;s free</a>
         </div>
-        <p class="beta-note">In a private beta on macOS. We&rsquo;ll send you an invite email when a spot opens.</p>
-        <p class="vh">One Markdown file in the middle, kept in step on two Macs, Claude, and a terminal: each edits it in turn and the change reaches all the others.</p>
+        <p class="beta-note">Free to start, no card. You sign up in the app.</p>
+        <p class="vh">One Markdown file in the middle, kept in step on a Mac, Gemini, Claude, and a terminal: each edits it in turn and the change reaches all the others.</p>
         <div class="hd-wrap">
           <div class="hd-stage" id="hdStage" aria-hidden="true" data-twin="omit">
             <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none"><g class="g-wide"><line class="base" x1="50" y1="50" x2="30" y2="25"/><line class="base" x1="50" y1="50" x2="70" y2="25"/><line class="base" x1="50" y1="50" x2="30" y2="75"/><line class="base" x1="50" y1="50" x2="70" y2="75"/></g><g class="g-narrow"><line class="base" x1="50" y1="30" x2="14" y2="67"/><line class="base" x1="50" y1="30" x2="38" y2="67"/><line class="base" x1="50" y1="30" x2="62" y2="67"/><line class="base" x1="50" y1="30" x2="86" y2="67"/></g><line class="hot" x1="0" y1="0" x2="0" y2="0" pathLength="1000"/><line class="hot" x1="0" y1="0" x2="0" y2="0" pathLength="1000"/><line class="hot" x1="0" y1="0" x2="0" y2="0" pathLength="1000"/><line class="hot" x1="0" y1="0" x2="0" y2="0" pathLength="1000"/></svg>
             <div class="hd-doc"><span class="mark"><svg viewBox="0 0 208 128"><rect x="5" y="5" width="198" height="118" rx="10" fill="none" stroke="#17171A" stroke-width="10"/><g fill="#9a9a9a"><polygon points="44,30 57,30 51,98 38,98"/><polygon points="77,30 90,30 84,98 71,98"/><polygon points="30,44 90,44 90,56 30,56"/><polygon points="30,73 90,73 90,85 30,85"/></g><path transform="translate(68,0)" fill="#17171A" d="M30 98V30h20l20 25 20-25h20v68H90V59L70 84 50 59v39z"/></svg></span><div class="hd"></div><div class="rows"><div class="row done" data-id="r0"><span class="bx"></span><i style="width:62%"></i></div><div class="row" data-id="r1"><span class="bx"></span><i style="width:62%"></i></div><div class="row" data-id="r2"><span class="bx"></span><i style="width:75%"></i></div><div class="row" data-id="r3"><span class="bx"></span><i style="width:75%"></i></div></div></div>
             <div class="hd-ep e0" style="--c:#e07a2f"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></div><div class="mini"><b class="done" data-id="r0" style="width:34.1%"></b><b class="" data-id="r1" style="width:62%"></b><b class="" data-id="r2" style="width:75%"></b><b class="" data-id="r3" style="width:75%"></b></div></div>
-            <div class="hd-ep e1" style="--c:#4b9fd6"><div class="ico"><!-- a second Mac: the beta is macOS only (settings-nav D24) --><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></div><div class="mini"><b class="done" data-id="r0" style="width:34.1%"></b><b class="" data-id="r1" style="width:62%"></b><b class="" data-id="r2" style="width:75%"></b><b class="" data-id="r3" style="width:75%"></b></div></div>
+            <div class="hd-ep e1" style="--c:#4b9fd6"><div class="ico"><!-- Gemini: the spark as on the home page's works-with row, in its own colours (Google forbids altering it); was a second Mac until D114 (2026-12-30). Windows takes this slot once Mac↔Windows sync is tested (0.17.1). --><svg viewBox="0 0 24 24" aria-hidden="true"><path id="aw-gem" fill="#3186FF" d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"></path><use href="#aw-gem" fill="url(#aw-gem0)"></use><use href="#aw-gem" fill="url(#aw-gem1)"></use><use href="#aw-gem" fill="url(#aw-gem2)"></use><defs><linearGradient gradientUnits="userSpaceOnUse" id="aw-gem0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="aw-gem1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="aw-gem2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg></div><div class="mini"><b class="done" data-id="r0" style="width:34.1%"></b><b class="" data-id="r1" style="width:62%"></b><b class="" data-id="r2" style="width:75%"></b><b class="" data-id="r3" style="width:75%"></b></div></div>
             <div class="hd-ep e2" style="--c:#c9a3ff"><div class="ico"><!-- simple-icons "claude" (CC0-1.0, v13.21.0); only clients tested end to end are drawn (settings-nav D24) --><svg viewBox="0 0 24 24" fill="currentColor"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></div><div class="mini"><b class="done" data-id="r0" style="width:34.1%"></b><b class="" data-id="r1" style="width:62%"></b><b class="" data-id="r2" style="width:75%"></b><b class="" data-id="r3" style="width:75%"></b></div></div>
             <div class="hd-ep e3" style="--c:#6fc49a"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></div><div class="mini"><b class="done" data-id="r0" style="width:34.1%"></b><b class="" data-id="r1" style="width:62%"></b><b class="" data-id="r2" style="width:75%"></b><b class="" data-id="r3" style="width:75%"></b></div></div>
             <span class="hd-dot"></span><span class="hd-dot"></span><span class="hd-dot"></span><span class="hd-dot"></span>
@@ -491,7 +516,11 @@
           <h2 class="md-h">Sync across devices.</h2>
           <p class="lede">Tick a task on one Mac and the same note updates on the other.</p>
         </div>
-        <div class="aw-pair aw-sync" id="awSync" aria-label="You tick tasks in Plan.md on a MacBook; the same note on an iMac updates to match.">
+        <div class="aw-pair aw-sync aw-devices" id="awSync" aria-label="You tick tasks in Plan.md on a MacBook; the same note on an iMac updates to match.">
+          <!-- each window sits in a line-art device we draw ourselves (D114): a
+               generic laptop and a monitor on a stand, page ink, no product
+               photos or renders and no copied product shapes -->
+          <div class="device laptop" aria-hidden="true"><div class="screen">
           <figure class="window" aria-hidden="true">
             <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><!-- OS mark: the Apple path is simple-icons "apple" (CC0-1.0, v13.21.0), inlined --><span class="os" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><span class="filename">MacBook · Plan.md</span><span class="state">you</span></div>
             <div class="fs-doc">
@@ -503,6 +532,8 @@
               </ul>
             </div>
           </figure>
+          </div><div class="base"></div></div>
+          <div class="device desk" aria-hidden="true"><div class="screen">
           <figure class="window" aria-hidden="true">
             <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><!-- OS mark: the Apple path again (the beta is macOS only) --><span class="os" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><span class="filename">iMac · Plan.md</span><span class="state">synced</span></div>
             <div class="fs-doc">
@@ -514,24 +545,26 @@
               </ul>
             </div>
           </figure>
+          </div><svg class="neck" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M12 0 L4 100 M88 0 L96 100"/></svg><div class="foot"></div></div>
         </div>
       </div>
     </section>
 
     <!-- 3 · AI (auto-plays; static = the asked-for line already in the note).
-         The left window takes the look of the chosen client; only clients
-         tested end to end are offered (CLIENTS in the script below). -->
+         Tabs by surface (Web / App / Terminal, D114); the caption names the AIs
+         tested on that surface, in words. The left window is our Claude look:
+         never a ChatGPT one (OpenAI's brand rules, see the head comment). -->
     <section class="aw-sec" id="web-ai">
       <div class="wrap">
         <div class="head">
           <span class="eyebrow">Your AI</span>
-          <!-- heading slot: the founder's final main heading goes here. While Claude is the only web AI tested end to end, it names Claude (settings-nav D24; was "Your notes, in every chat.") -->
           <h2 class="md-h">Your notes, in every chat.</h2>
-          <p class="lede">Ask Claude to read, search or add to your notes, and watch the change land in the app.</p>
+          <p class="lede">Ask Claude, ChatGPT or Gemini to read, search or edit your notes, and watch the change land in the app.</p>
         </div>
         <div class="aw-pair aw-ai" id="awAI" aria-label="You ask your AI to add a task for tomorrow to your plan; it uses OpenMarkdown, and the line appears in Plan.md, marked as the AI's change.">
           <div class="aw-left">
             <div class="aw-switch" id="awSwitch" role="group" aria-label="Show this in" data-twin="omit" hidden></div>
+            <p class="aw-cap" id="awCap" data-twin="omit" hidden></p>
             <figure class="window aw-client" id="awClient" data-client="claude-app" data-style="chat" aria-hidden="true">
               <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="filename">Claude</span><span class="addr">claude.ai</span></div>
               <div class="body">
@@ -666,16 +699,14 @@
             <li>No card</li>
           </ul>
         </div>
-        <!-- The waitlist (change settings-nav D24): WorkOS AuthKit's built-in waitlist
-             in the PRODUCTION environment (environment_01M7P90C0JE54259DZWG97V3M9,
-             AuthKit domain thrilling-flame-55.authkit.app). Signing up there with
-             waitlist mode on puts the email on WorkOS's list; letting someone in is
-             approving their entry, which sends the invite email. One list, held by
-             the sign-in provider, no list of ours. The click event (waitlist-anywhere)
+        <!-- Getting started (D110): the account is made in the app, not here. The
+             button goes to the home page's download section; the first sign-in from
+             Settings › Anywhere creates the free account (the beta's AuthKit
+             sign-up link and its waitlist are gone). The click event (start-anywhere)
              is in this page's events script below. -->
         <div class="aw-join" id="join">
-          <a class="btn" href="https://thrilling-flame-55.authkit.app/sign-up" rel="noopener" data-waitlist="anywhere">Join the beta waitlist <span aria-hidden="true">&#8599;</span></a>
-          <p class="join-note">Sign up with your email address to join. When a beta spot opens (macOS for now), we&rsquo;ll send you an invite email, and you sign in to OpenMarkdown with that same address.</p>
+          <a class="btn" href="/#download" data-start="anywhere">Download OpenMarkdown</a>
+          <p class="join-note">Then open Settings › Anywhere and choose Sign in. Your first sign-in creates your free account. <a href="/docs/anywhere/get-started/">How to get started</a></p>
         </div>
       </div>
     </section>
@@ -697,7 +728,7 @@
         </ul>
         <div class="buy">
           <p><b>$5/month</b> or <b>$48/year</b><br><em>New accounts pay $29 for the first year.</em></p>
-          <a class="btn ghost" href="#join">Join the beta waitlist</a>
+          <a class="btn ghost" href="#join">Get started free</a>
         </div>
       </div>
     </section>
@@ -709,7 +740,7 @@
         <div class="aw-faq">
           <details>
             <summary>Can I use Anywhere now?</summary>
-            <p>It&rsquo;s in a private beta on macOS, and we&rsquo;re letting people in a few at a time. <a href="#join">Join the waitlist</a> and we&rsquo;ll send you an invite email when a spot opens. The app itself is free and needs no account: <a href="/#download">download it</a> any time.</p>
+            <p>Yes. <a href="/#download">Download the app</a>, open Settings › Anywhere and choose Sign in. Your first sign-in creates a free account, no card needed. The rest of the app stays free and needs no account.</p>
           </details>
           <details>
             <summary>What is your refund policy?</summary>
@@ -721,7 +752,7 @@
           </details>
           <details>
             <summary>Which AI apps can use my notes?</summary>
-            <p>Claude (the desktop app and claude.ai), once you connect it to your account. It can read, search and add to the notes in your synced folder. ChatGPT and Claude Code come next; we&rsquo;re testing them during the beta.</p>
+            <p>Claude (the desktop app, claude.ai and the phone app), ChatGPT and Gemini, once you connect them to your account. They can read, search and edit the notes in your synced folder. Agents in your terminal, like Claude Code or Codex, work with the notes on your computer and need no account.</p>
           </details>
           <details>
             <summary>Do I need an account to use OpenMarkdown?</summary>
@@ -730,6 +761,9 @@
         </div>
       </div>
     </section>
+    <!-- trademark line (D114): the shared footer is the same on every page
+         (site-chrome), so this page's line sits just above it -->
+    <div class="wrap"><p class="aw-tm">Claude is a trademark of Anthropic, PBC. Gemini is a trademark of Google LLC. ChatGPT is a trademark of OpenAI. OpenMarkdown is not affiliated with or endorsed by them.</p></div>
   </main>
 
   <!-- BEGIN site-footer (generated — do not edit) -->
@@ -800,18 +834,19 @@
       window.addEventListener('resize', onScroll, { passive: true });
     }
 
-    // AI client switcher. Only clients tested end to end are shown; the rest
-    // wait here until they are. Restyles the left window only: the beat lives
-    // on #awAI, so switching never restarts the demo or touches the note.
+    // AI switcher: one tab per surface (D114). Each tab lists, in words, the
+    // AIs tested there (Web: Claude 12-29, ChatGPT founder 12-30 P18, Gemini
+    // founder 12-29; App: Claude 12-29, ChatGPT founder 12-30, Gemini founder
+    // 12-30; Terminal: Claude Code 12-29, Codex founder 12-30). Restyles the
+    // left window only: the beat lives on #awAI, so switching never restarts
+    // the demo or touches the note.
     var CLIENTS = [
-      { id: 'claude-app', label: 'Claude app', style: 'chat', title: 'Claude', ph: 'Reply…', show: true },
-      { id: 'claude-web', label: 'Claude web', style: 'chat', addr: 'claude.ai', ph: 'Reply…', show: true },
-      { id: 'chatgpt-web', label: 'ChatGPT web', style: 'chat', addr: 'chatgpt.com', ph: 'Ask anything', show: false },
-      { id: 'claude-code', label: 'Claude Code', style: 'term', title: '~/notes — Claude Code', ph: 'Try "edit Plan.md"', show: false },
-      { id: 'chatgpt-app', label: 'ChatGPT app', style: 'chat', title: 'ChatGPT', ph: 'Ask anything', show: false },
-      { id: 'codex', label: 'Codex', style: 'term', title: '~/notes — Codex', ph: 'Ask Codex', show: false },
+      { id: 'claude-web', label: 'Web', ais: 'Claude · ChatGPT · Gemini', style: 'chat', addr: 'claude.ai', ph: 'Reply…' },
+      { id: 'claude-app', label: 'App', ais: 'Claude · ChatGPT · Gemini', style: 'chat', title: 'Claude', ph: 'Reply…' },
+      { id: 'claude-code', label: 'Terminal', ais: 'Claude Code · Codex', style: 'term', title: '~/notes — Claude Code', ph: 'Try "edit Plan.md"' },
     ];
     var sw = document.getElementById('awSwitch');
+    var cap = document.getElementById('awCap');
     var client = document.getElementById('awClient');
     if (sw && client) {
       var pick = function (c) {
@@ -820,9 +855,10 @@
         client.querySelector('.filename').textContent = c.title || c.label;
         client.querySelector('.addr').textContent = c.addr || '';
         client.querySelector('.ph').textContent = c.ph;
+        if (cap) cap.textContent = c.ais;
         sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === c.id)); });
       };
-      CLIENTS.filter(function (c) { return c.show; }).forEach(function (c) {
+      CLIENTS.forEach(function (c) {
         var b = document.createElement('button');
         b.type = 'button'; b.dataset.id = c.id; b.textContent = c.label;
         b.addEventListener('click', function () { pick(c); });
@@ -830,6 +866,7 @@
       });
       pick(CLIENTS[0]);
       sw.hidden = false;
+      if (cap) cap.hidden = false;
     }
 
     // History: a looping demo, no controls. Back from now to Mon 9:20, a
@@ -1079,18 +1116,18 @@
   <!-- This page's analytics events (the loader is the generated block above).
        Production host ONLY, like the loader; they read window.goatcounter when
        they fire. Contract: openspec landing-page-analytics. A press on the
-       waitlist link counts once as waitlist-anywhere (change settings-nav D24);
-       never blocks or changes the navigation (no preventDefault), and nothing
+       #join download button counts once as start-anywhere (D110; was the beta's
+       waitlist-anywhere); never blocks or changes the navigation (no preventDefault), and nothing
        about the visitor goes to the analytics. -->
   <script>
   (function () {
     'use strict';
     if (location.hostname !== 'openmarkdown.dev') return;
-    var link = document.querySelector('#join a[data-waitlist]');
+    var link = document.querySelector('#join a[data-start]');
     if (!link) return;
     link.addEventListener('click', function () {
       var g = window.goatcounter;
-      if (g && g.count) g.count({ path: 'waitlist-anywhere', event: true });
+      if (g && g.count) g.count({ path: 'start-anywhere', event: true });
     });
   })();
   </script>

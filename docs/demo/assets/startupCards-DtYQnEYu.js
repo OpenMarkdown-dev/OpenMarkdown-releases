@@ -1,0 +1,1 @@
+import{enqueueCards as r}from"./startupCards-BpX3jwwH.js";import{d as a}from"./index-BczFV9RH.js";const s=a(u=>({queue:[],enqueue:e=>u(t=>({queue:r(t.queue,e)})),dismissHead:()=>u(e=>({queue:e.queue.slice(1)}))})),d=()=>s.getState().queue[0]??null;export{d as startupCardHead,s as useStartupCardStore};
