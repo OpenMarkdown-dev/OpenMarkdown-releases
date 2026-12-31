@@ -512,7 +512,7 @@
     <section class="aw-sec" id="sync">
       <div class="wrap">
         <div class="head">
-          <span class="eyebrow">Live sync</span>
+          <span class="eyebrow">Your devices</span>
           <h2 class="md-h">Sync across devices.</h2>
           <p class="lede">Tick a task on one Mac and the same note updates on the other.</p>
         </div>
@@ -915,7 +915,7 @@
     }
     function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
-    // Live sync: tick on the MacBook, then the iMac window shakes and matches.
+    // Your devices: tick on the MacBook, then the iMac window shakes and matches.
     var sync = document.getElementById('awSync');
     if (sync && 'IntersectionObserver' in window) {
       var a = sync.querySelectorAll('[data-side="a"] li');

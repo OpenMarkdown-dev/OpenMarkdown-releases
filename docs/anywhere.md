@@ -15,7 +15,7 @@ Free to start, no card. You sign up in the app.
 
 One Markdown file in the middle, kept in step on a Mac, Gemini, Claude, and a terminal: each edits it in turn and the change reaches all the others.
 
-Live sync
+Your devices
 
 ### Sync across devices.
 

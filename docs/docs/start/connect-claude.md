@@ -26,7 +26,7 @@ In OpenMarkdown, open **Settings** → **AI**. On the **Claude** card, the **Clo
 
 Claude can list, search and read the notes in your synced folder, change them in place (tick a task, add to a section, fix a line), and create new notes. It sees the folder as it was last synced: what you are typing and have not saved yet is not there.
 
-A change Claude makes reaches your computer the next time OpenMarkdown syncs, usually within seconds. If the note is open, the change appears in the editor. If you changed the same lines meanwhile, your version is kept beside the note as a conflict file, so nothing is lost.
+A change Claude makes reaches your computer the next time OpenMarkdown syncs. If the note is open, the change appears in the editor. If you changed the same lines meanwhile, your version is kept beside the note as a conflict file, so nothing is lost.
 
 ## Remove it
 
